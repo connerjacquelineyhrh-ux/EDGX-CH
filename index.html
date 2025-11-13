@@ -1,0 +1,940 @@
+<!DOCTYPE html><html data-scrapbook-source="https://pro.edgex.exchange/dashboard" data-scrapbook-create="20251110131815654" data-scrapbook-adoptedstylesheet-0=":host { z-index: var(--w3m-z-index); display: block; backface-visibility: hidden; position: fixed; inset: 0px; pointer-events: none; opacity: 0; background-color: var(--wui-cover); transition: opacity 0.2s var(--wui-ease-out-power-2); will-change: opacity; }
+
+:host(.open) { opacity: 1; }
+
+:host(.embedded) { position: relative; pointer-events: unset; background: none; width: 100%; opacity: 1; }
+
+wui-card { max-width: var(--w3m-modal-width); width: 100%; position: relative; animation-name: ; animation-duration: ; animation-timing-function: ; animation-delay: ; animation-iteration-count: ; animation-direction: ; animation-play-state: ; animation-fill-mode: backwards; outline: none; transition: border-radius var(--wui-duration-lg) var(--wui-ease-out-power-1),
+      background-color var(--wui-duration-lg) var(--wui-ease-out-power-1); will-change: border-radius, background-color; }
+
+:host(.embedded) wui-card { max-width: 400px; }
+
+wui-card[shake=&quot;true&quot;] { animation: zoom-in 0.2s var(--wui-ease-out-power-2),
+      w3m-shake 0.5s var(--wui-ease-out-power-2); }
+
+wui-flex { overflow: hidden auto; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+
+@media (max-height: 700px) and (min-width: 431px) {
+  wui-flex { align-items: flex-start; }
+  wui-card { margin: var(--wui-spacing-xxl) 0px; }
+}
+
+@media (max-width: 430px) {
+  wui-flex { align-items: flex-end; }
+  wui-card { max-width: 100%; border-bottom-left-radius: var(--local-border-bottom-mobile-radius); border-bottom-right-radius: var(--local-border-bottom-mobile-radius); border-bottom: medium; animation: slide-in 0.2s var(--wui-ease-out-power-2); }
+  wui-card[shake=&quot;true&quot;] { animation: slide-in 0.2s var(--wui-ease-out-power-2),
+        w3m-shake 0.5s var(--wui-ease-out-power-2); }
+}
+
+@keyframes zoom-in {
+  0% { transform: scale(0.95) translateY(0px); }
+  100% { transform: scale(1) translateY(0px); }
+}
+
+@keyframes slide-in {
+  0% { transform: scale(1) translateY(50px); }
+  100% { transform: scale(1) translateY(0px); }
+}
+
+@keyframes w3m-shake {
+  0% { transform: scale(1) rotate(0deg); }
+  20% { transform: scale(1) rotate(-1deg); }
+  40% { transform: scale(1) rotate(1.5deg); }
+  60% { transform: scale(1) rotate(-1.5deg); }
+  80% { transform: scale(1) rotate(1deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes w3m-view-height {
+  0% { height: var(--prev-height); }
+  100% { height: var(--new-height); }
+}"><head>
+    <meta charset="UTF-8">
+    <title>Portfolio</title>
+    <meta name="keywords" content="edgeX,High-performance,DEX">
+    <meta name="description" content="High-performance modular financial system, incubated by Amber Group.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="edgeX - High-performance, orderbook-based perpetual DEX with native trading experience.">
+    <meta name="twitter:description" content="High-performance modular financial system, incubated by Amber Group.">
+    <meta name="twitter:image" content="https://static.edgex.exchange/icons/logo/x-banner.jpeg">
+    <meta name="twitter:image:alt" content="edgeX banner">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+    <meta name="renderer" content="webkit">
+    <meta name="force-rendering" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <link rel="icon" href="favicon.ico">
+    <link rel="canonical" href="https://pro.edgex.exchange/trade/BTCUSD">
+    
+    
+  <link href="index.d1429342.css" rel="stylesheet"><style type="text/css">.rfm-marquee-container {
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: row;
+  position: relative;
+  width: var(--width);
+  transform: var(--transform);
+}
+.rfm-marquee-container:hover div {
+  animation-play-state: var(--pause-on-hover);
+}
+.rfm-marquee-container:active div {
+  animation-play-state: var(--pause-on-click);
+}
+
+.rfm-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.rfm-overlay::before, .rfm-overlay::after {
+  background: linear-gradient(to right, var(--gradient-color), rgba(255, 255, 255, 0));
+  content: "";
+  height: 100%;
+  position: absolute;
+  width: var(--gradient-width);
+  z-index: 2;
+  pointer-events: none;
+  touch-action: none;
+}
+.rfm-overlay::after {
+  right: 0;
+  top: 0;
+  transform: rotateZ(180deg);
+}
+.rfm-overlay::before {
+  left: 0;
+  top: 0;
+}
+
+.rfm-marquee {
+  flex: 0 0 auto;
+  min-width: var(--min-width);
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  animation: scroll var(--duration) linear var(--delay) var(--iteration-count);
+  animation-play-state: var(--play);
+  animation-delay: var(--delay);
+  animation-direction: var(--direction);
+}
+@keyframes scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+.rfm-initial-child-container {
+  flex: 0 0 auto;
+  display: flex;
+  min-width: auto;
+  flex-direction: row;
+  align-items: center;
+}
+
+.rfm-child {
+  transform: var(--transform);
+}</style><style data-styled="active" data-styled-version="6.1.19">:root { --privy-color-background: hsl(0, 0%, 9%); --privy-color-background-2: #1A2230; --privy-color-background-3: #8B86FF; --privy-color-foreground: #F8F8F8; --privy-color-foreground-2: #9BA2AE; --privy-color-foreground-3: #7B8491; --privy-color-foreground-4: #1F2937; --privy-color-foreground-accent: hsl(246, 84%, 5%); --privy-color-accent: hsl(148, 100%, 40%); --privy-color-accent-light: hsl(148, 100%, 55%); --privy-color-accent-hover: hsl(148, 100%, 70%); --privy-color-accent-dark: hsl(148, 100%, 34%); --privy-color-accent-darkest: hsl(0, 0%, 0%); --privy-color-success: #0E3E2D; --privy-color-success-dark: #ACEECB; --privy-color-success-light: #0E3E2D; --privy-color-success-bg: #0E3E2D; --privy-color-error: #FCA5A5; --privy-color-error-light: #2E0C18; --privy-color-error-bg: #2E0C18; --privy-color-error-bg-hover: #441821; --privy-color-warn: #373827; --privy-color-warn-light: #373827; --privy-color-warn-bg: #373827; --privy-color-warning-dark: #FEF9A0; --privy-color-error-dark: #FCA5A5; --privy-color-info-bg: #1F2937; --privy-color-info-bg-hover: #141824; --privy-color-border-default: #1F2937; --privy-color-border-hover: #34304A; --privy-color-border-focus: #F8F8FC; --privy-color-border-error: #F87171; --privy-color-border-success: #317056; --privy-color-border-warning: #FBBF24; --privy-color-border-info: #5B83D3; --privy-color-border-interactive: #88B0FF; --privy-color-border-interactive-hover: #88B0FF; --privy-color-background-hover: #101724; --privy-color-background-clicked: #1A2230; --privy-color-background-disabled: #020713; --privy-color-background-interactive: #8B86FF; --privy-color-background-interactive-hover: #7B73E5; --privy-color-background-interactive-clicked: #6560CC; --privy-color-background-interactive-disabled: #141824; --privy-color-foreground-hover: #F8F8F8; --privy-color-foreground-clicked: #F8F8F8; --privy-color-foreground-disabled: #404452; --privy-color-foreground-interactive: #A29EFF; --privy-color-foreground-interactive-hover: #8C88E5; --privy-link-navigation-color: hsl(148, 100%, 40%); --privy-link-navigation-decoration: none; --privy-accent-has-good-contrast: 1; --privy-color-icon-default: #F8F8F8; --privy-color-icon-muted: #9BA2AE; --privy-color-icon-subtle: #7B8491; --privy-color-icon-inverse: #020713; --privy-color-icon-success: #88E3B5; --privy-color-icon-warning: #FDF27B; --privy-color-icon-error: #EF4444; --privy-color-icon-interactive: #88B6FF; --privy-color-icon-default-hover: #F8F8F8; --privy-color-icon-muted-hover: #AEB3BD; --privy-color-icon-subtle-hover: #8B939E; --privy-color-icon-default-clicked: #F8F8F8; --privy-color-icon-muted-clicked: #9097A5; --privy-color-icon-subtle-clicked: #78818E; --privy-color-icon-default-disabled: #404452; --privy-color-icon-muted-disabled: #404452; --privy-color-icon-subtle-disabled: #404452; --privy-color-icon-error-hover: #F05555; --privy-color-icon-interactive-hover: #7B73E5; --privy-color-icon-error-clicked: #EF4444; --privy-color-icon-interactive-clicked: #6560CC; --privy-color-icon-muted-disabled-alt: #404452; --privy-color-icon-subtle-disabled-alt: #404452; --privy-border-radius-xs: 6px; --privy-border-radius-sm: 8px; --privy-border-radius-md: 12px; --privy-border-radius-mdlg: 16px; --privy-border-radius-lg: 24px; --privy-border-radius-full: 9999px; --privy-height-modal-full: 620px; --privy-height-modal-compact: 480px; }</style><link rel="stylesheet" type="text/css" href="6794.9238354a.css"><style>
+      @import url("css2.css");
+      @keyframes w3m-shake {
+        0% {
+          transform: scale(1) rotate(0deg);
+        }
+        20% {
+          transform: scale(1) rotate(-1deg);
+        }
+        40% {
+          transform: scale(1) rotate(1.5deg);
+        }
+        60% {
+          transform: scale(1) rotate(-1.5deg);
+        }
+        80% {
+          transform: scale(1) rotate(1deg);
+        }
+        100% {
+          transform: scale(1) rotate(0deg);
+        }
+      }
+      @keyframes w3m-iframe-fade-out {
+        0% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+      @keyframes w3m-iframe-zoom-in {
+        0% {
+          transform: translateY(50px);
+          opacity: 0;
+        }
+        100% {
+          transform: translateY(0px);
+          opacity: 1;
+        }
+      }
+      @keyframes w3m-iframe-zoom-in-mobile {
+        0% {
+          transform: scale(0.95);
+          opacity: 0;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      :root {
+        --w3m-modal-width: 360px;
+        --w3m-color-mix-strength: 0%;
+        --w3m-font-family: Inter, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;;
+        --w3m-font-size-master: 10px;
+        --w3m-border-radius-master: 4px;
+        --w3m-z-index: 999;
+
+        --wui-font-family: var(--w3m-font-family);
+
+        --wui-font-size-mini: calc(var(--w3m-font-size-master) * 0.8);
+        --wui-font-size-micro: var(--w3m-font-size-master);
+        --wui-font-size-tiny: calc(var(--w3m-font-size-master) * 1.2);
+        --wui-font-size-small: calc(var(--w3m-font-size-master) * 1.4);
+        --wui-font-size-paragraph: calc(var(--w3m-font-size-master) * 1.6);
+        --wui-font-size-medium: calc(var(--w3m-font-size-master) * 1.8);
+        --wui-font-size-large: calc(var(--w3m-font-size-master) * 2);
+        --wui-font-size-title-6: calc(var(--w3m-font-size-master) * 2.2);
+        --wui-font-size-medium-title: calc(var(--w3m-font-size-master) * 2.4);
+        --wui-font-size-2xl: calc(var(--w3m-font-size-master) * 4);
+
+        --wui-border-radius-5xs: var(--w3m-border-radius-master);
+        --wui-border-radius-4xs: calc(var(--w3m-border-radius-master) * 1.5);
+        --wui-border-radius-3xs: calc(var(--w3m-border-radius-master) * 2);
+        --wui-border-radius-xxs: calc(var(--w3m-border-radius-master) * 3);
+        --wui-border-radius-xs: calc(var(--w3m-border-radius-master) * 4);
+        --wui-border-radius-s: calc(var(--w3m-border-radius-master) * 5);
+        --wui-border-radius-m: calc(var(--w3m-border-radius-master) * 7);
+        --wui-border-radius-l: calc(var(--w3m-border-radius-master) * 9);
+        --wui-border-radius-3xl: calc(var(--w3m-border-radius-master) * 20);
+
+        --wui-font-weight-light: 400;
+        --wui-font-weight-regular: 500;
+        --wui-font-weight-medium: 600;
+        --wui-font-weight-bold: 700;
+
+        --wui-letter-spacing-2xl: -1.6px;
+        --wui-letter-spacing-medium-title: -0.96px;
+        --wui-letter-spacing-title-6: -0.88px;
+        --wui-letter-spacing-large: -0.8px;
+        --wui-letter-spacing-medium: -0.72px;
+        --wui-letter-spacing-paragraph: -0.64px;
+        --wui-letter-spacing-small: -0.56px;
+        --wui-letter-spacing-tiny: -0.48px;
+        --wui-letter-spacing-micro: -0.2px;
+        --wui-letter-spacing-mini: -0.16px;
+
+        --wui-spacing-0: 0px;
+        --wui-spacing-4xs: 2px;
+        --wui-spacing-3xs: 4px;
+        --wui-spacing-xxs: 6px;
+        --wui-spacing-2xs: 7px;
+        --wui-spacing-xs: 8px;
+        --wui-spacing-1xs: 10px;
+        --wui-spacing-s: 12px;
+        --wui-spacing-m: 14px;
+        --wui-spacing-l: 16px;
+        --wui-spacing-2l: 18px;
+        --wui-spacing-xl: 20px;
+        --wui-spacing-xxl: 24px;
+        --wui-spacing-2xl: 32px;
+        --wui-spacing-3xl: 40px;
+        --wui-spacing-4xl: 90px;
+        --wui-spacing-5xl: 95px;
+
+        --wui-icon-box-size-xxs: 14px;
+        --wui-icon-box-size-xs: 20px;
+        --wui-icon-box-size-sm: 24px;
+        --wui-icon-box-size-md: 32px;
+        --wui-icon-box-size-mdl: 36px;
+        --wui-icon-box-size-lg: 40px;
+        --wui-icon-box-size-2lg: 48px;
+        --wui-icon-box-size-xl: 64px;
+
+        --wui-icon-size-inherit: inherit;
+        --wui-icon-size-xxs: 10px;
+        --wui-icon-size-xs: 12px;
+        --wui-icon-size-sm: 14px;
+        --wui-icon-size-md: 16px;
+        --wui-icon-size-mdl: 18px;
+        --wui-icon-size-lg: 20px;
+        --wui-icon-size-xl: 24px;
+        --wui-icon-size-xxl: 28px;
+
+        --wui-wallet-image-size-inherit: inherit;
+        --wui-wallet-image-size-sm: 40px;
+        --wui-wallet-image-size-md: 56px;
+        --wui-wallet-image-size-lg: 80px;
+
+        --wui-visual-size-size-inherit: inherit;
+        --wui-visual-size-sm: 40px;
+        --wui-visual-size-md: 55px;
+        --wui-visual-size-lg: 80px;
+
+        --wui-box-size-md: 100px;
+        --wui-box-size-lg: 120px;
+
+        --wui-ease-out-power-2: cubic-bezier(0, 0, 0.22, 1);
+        --wui-ease-out-power-1: cubic-bezier(0, 0, 0.55, 1);
+
+        --wui-ease-in-power-3: cubic-bezier(0.66, 0, 1, 1);
+        --wui-ease-in-power-2: cubic-bezier(0.45, 0, 1, 1);
+        --wui-ease-in-power-1: cubic-bezier(0.3, 0, 1, 1);
+
+        --wui-ease-inout-power-1: cubic-bezier(0.45, 0, 0.55, 1);
+
+        --wui-duration-lg: 200ms;
+        --wui-duration-md: 125ms;
+        --wui-duration-sm: 75ms;
+
+        --wui-path-network-sm: path(
+          'M15.4 2.1a5.21 5.21 0 0 1 5.2 0l11.61 6.7a5.21 5.21 0 0 1 2.61 4.52v13.4c0 1.87-1 3.59-2.6 4.52l-11.61 6.7c-1.62.93-3.6.93-5.22 0l-11.6-6.7a5.21 5.21 0 0 1-2.61-4.51v-13.4c0-1.87 1-3.6 2.6-4.52L15.4 2.1Z'
+        );
+
+        --wui-path-network-md: path(
+          'M43.4605 10.7248L28.0485 1.61089C25.5438 0.129705 22.4562 0.129705 19.9515 1.61088L4.53951 10.7248C2.03626 12.2051 0.5 14.9365 0.5 17.886V36.1139C0.5 39.0635 2.03626 41.7949 4.53951 43.2752L19.9515 52.3891C22.4562 53.8703 25.5438 53.8703 28.0485 52.3891L43.4605 43.2752C45.9637 41.7949 47.5 39.0635 47.5 36.114V17.8861C47.5 14.9365 45.9637 12.2051 43.4605 10.7248Z'
+        );
+
+        --wui-path-network-lg: path(
+          'M78.3244 18.926L50.1808 2.45078C45.7376 -0.150261 40.2624 -0.150262 35.8192 2.45078L7.6756 18.926C3.23322 21.5266 0.5 26.3301 0.5 31.5248V64.4752C0.5 69.6699 3.23322 74.4734 7.6756 77.074L35.8192 93.5492C40.2624 96.1503 45.7376 96.1503 50.1808 93.5492L78.3244 77.074C82.7668 74.4734 85.5 69.6699 85.5 64.4752V31.5248C85.5 26.3301 82.7668 21.5266 78.3244 18.926Z'
+        );
+
+        --wui-width-network-sm: 36px;
+        --wui-width-network-md: 48px;
+        --wui-width-network-lg: 86px;
+
+        --wui-height-network-sm: 40px;
+        --wui-height-network-md: 54px;
+        --wui-height-network-lg: 96px;
+
+        --wui-icon-size-network-xs: 12px;
+        --wui-icon-size-network-sm: 16px;
+        --wui-icon-size-network-md: 24px;
+        --wui-icon-size-network-lg: 42px;
+
+        --wui-color-inherit: inherit;
+
+        --wui-color-inverse-100: #fff;
+        --wui-color-inverse-000: #000;
+
+        --wui-cover: rgba(20, 20, 20, 0.8);
+
+        --wui-color-modal-bg: var(--wui-color-modal-bg-base);
+
+        --wui-color-accent-100: var(--wui-color-accent-base-100);
+        --wui-color-accent-090: var(--wui-color-accent-base-090);
+        --wui-color-accent-080: var(--wui-color-accent-base-080);
+
+        --wui-color-success-100: var(--wui-color-success-base-100);
+        --wui-color-success-125: var(--wui-color-success-base-125);
+
+        --wui-color-warning-100: var(--wui-color-warning-base-100);
+
+        --wui-color-error-100: var(--wui-color-error-base-100);
+        --wui-color-error-125: var(--wui-color-error-base-125);
+
+        --wui-color-blue-100: var(--wui-color-blue-base-100);
+        --wui-color-blue-90: var(--wui-color-blue-base-90);
+
+        --wui-icon-box-bg-error-100: var(--wui-icon-box-bg-error-base-100);
+        --wui-icon-box-bg-blue-100: var(--wui-icon-box-bg-blue-base-100);
+        --wui-icon-box-bg-success-100: var(--wui-icon-box-bg-success-base-100);
+        --wui-icon-box-bg-inverse-100: var(--wui-icon-box-bg-inverse-base-100);
+
+        --wui-all-wallets-bg-100: var(--wui-all-wallets-bg-100);
+
+        --wui-avatar-border: var(--wui-avatar-border-base);
+
+        --wui-thumbnail-border: var(--wui-thumbnail-border-base);
+
+        --wui-wallet-button-bg: var(--wui-wallet-button-bg-base);
+
+        --wui-box-shadow-blue: var(--wui-color-accent-glass-020);
+      }
+
+      @supports (background: color-mix(in srgb, white 50%, black)) {
+        :root {
+          --wui-color-modal-bg: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-modal-bg-base)
+          );
+
+          --wui-box-shadow-blue: color-mix(in srgb, var(--wui-color-accent-100) 20%, transparent);
+
+          --wui-color-accent-100: color-mix(
+            in srgb,
+            var(--wui-color-accent-base-100) 100%,
+            transparent
+          );
+          --wui-color-accent-090: color-mix(
+            in srgb,
+            var(--wui-color-accent-base-100) 90%,
+            transparent
+          );
+          --wui-color-accent-080: color-mix(
+            in srgb,
+            var(--wui-color-accent-base-100) 80%,
+            transparent
+          );
+          --wui-color-accent-glass-090: color-mix(
+            in srgb,
+            var(--wui-color-accent-base-100) 90%,
+            transparent
+          );
+          --wui-color-accent-glass-080: color-mix(
+            in srgb,
+            var(--wui-color-accent-base-100) 80%,
+            transparent
+          );
+          --wui-color-accent-glass-020: color-mix(
+            in srgb,
+            var(--wui-color-accent-base-100) 20%,
+            transparent
+          );
+          --wui-color-accent-glass-015: color-mix(
+            in srgb,
+            var(--wui-color-accent-base-100) 15%,
+            transparent
+          );
+          --wui-color-accent-glass-010: color-mix(
+            in srgb,
+            var(--wui-color-accent-base-100) 10%,
+            transparent
+          );
+          --wui-color-accent-glass-005: color-mix(
+            in srgb,
+            var(--wui-color-accent-base-100) 5%,
+            transparent
+          );
+          --wui-color-accent-002: color-mix(
+            in srgb,
+            var(--wui-color-accent-base-100) 2%,
+            transparent
+          );
+
+          --wui-color-fg-100: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-100)
+          );
+          --wui-color-fg-125: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-125)
+          );
+          --wui-color-fg-150: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-150)
+          );
+          --wui-color-fg-175: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-175)
+          );
+          --wui-color-fg-200: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-200)
+          );
+          --wui-color-fg-225: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-225)
+          );
+          --wui-color-fg-250: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-250)
+          );
+          --wui-color-fg-275: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-275)
+          );
+          --wui-color-fg-300: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-300)
+          );
+          --wui-color-fg-325: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-325)
+          );
+          --wui-color-fg-350: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-fg-350)
+          );
+
+          --wui-color-bg-100: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-100)
+          );
+          --wui-color-bg-125: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-125)
+          );
+          --wui-color-bg-150: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-150)
+          );
+          --wui-color-bg-175: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-175)
+          );
+          --wui-color-bg-200: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-200)
+          );
+          --wui-color-bg-225: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-225)
+          );
+          --wui-color-bg-250: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-250)
+          );
+          --wui-color-bg-275: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-275)
+          );
+          --wui-color-bg-300: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-300)
+          );
+          --wui-color-bg-325: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-325)
+          );
+          --wui-color-bg-350: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-bg-350)
+          );
+
+          --wui-color-success-100: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-success-base-100)
+          );
+          --wui-color-success-125: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-success-base-125)
+          );
+
+          --wui-color-warning-100: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-warning-base-100)
+          );
+
+          --wui-color-error-100: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-error-base-100)
+          );
+          --wui-color-blue-100: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-blue-base-100)
+          );
+          --wui-color-blue-90: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-blue-base-90)
+          );
+          --wui-color-error-125: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-color-error-base-125)
+          );
+
+          --wui-icon-box-bg-error-100: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-icon-box-bg-error-base-100)
+          );
+          --wui-icon-box-bg-accent-100: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-icon-box-bg-blue-base-100)
+          );
+          --wui-icon-box-bg-success-100: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-icon-box-bg-success-base-100)
+          );
+          --wui-icon-box-bg-inverse-100: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-icon-box-bg-inverse-base-100)
+          );
+
+          --wui-all-wallets-bg-100: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-all-wallets-bg-100)
+          );
+
+          --wui-avatar-border: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-avatar-border-base)
+          );
+
+          --wui-thumbnail-border: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-thumbnail-border-base)
+          );
+
+          --wui-wallet-button-bg: color-mix(
+            in srgb,
+            var(--w3m-color-mix) var(--w3m-color-mix-strength),
+            var(--wui-wallet-button-bg-base)
+          );
+        }
+      }
+    </style><style media="enabled">
+      :root {
+        --w3m-color-mix: #000;
+        --w3m-accent: hsla(231, 100%, 70%, 1);
+        --w3m-default: #000;
+
+        --wui-color-modal-bg-base: #fff;
+        --wui-color-accent-base-100: var(--w3m-accent);
+
+        --wui-color-blueberry-100: hsla(231, 100%, 70%, 1);
+        --wui-color-blueberry-090: hsla(231, 97%, 72%, 1);
+        --wui-color-blueberry-080: hsla(231, 92%, 74%, 1);
+
+        --wui-color-fg-100: #141414;
+        --wui-color-fg-125: #2d3131;
+        --wui-color-fg-150: #474d4d;
+        --wui-color-fg-175: #636d6d;
+        --wui-color-fg-200: #798686;
+        --wui-color-fg-225: #828f8f;
+        --wui-color-fg-250: #8b9797;
+        --wui-color-fg-275: #95a0a0;
+        --wui-color-fg-300: #9ea9a9;
+        --wui-color-fg-325: #9a9a9a;
+        --wui-color-fg-350: #d0d0d0;
+
+        --wui-color-bg-100: #ffffff;
+        --wui-color-bg-125: #f5fafa;
+        --wui-color-bg-150: #f3f8f8;
+        --wui-color-bg-175: #eef4f4;
+        --wui-color-bg-200: #eaf1f1;
+        --wui-color-bg-225: #e5eded;
+        --wui-color-bg-250: #e1e9e9;
+        --wui-color-bg-275: #dce7e7;
+        --wui-color-bg-300: #d8e3e3;
+        --wui-color-bg-325: #f3f3f3;
+        --wui-color-bg-350: #202020;
+
+        --wui-color-success-base-100: #26b562;
+        --wui-color-success-base-125: #30a46b;
+
+        --wui-color-warning-base-100: #f3a13f;
+
+        --wui-color-error-base-100: #f05142;
+        --wui-color-error-base-125: #df4a34;
+
+        --wui-color-blue-base-100: rgba(102, 125, 255, 1);
+        --wui-color-blue-base-90: rgba(102, 125, 255, 0.9);
+
+        --wui-color-success-glass-001: rgba(38, 181, 98, 0.01);
+        --wui-color-success-glass-002: rgba(38, 181, 98, 0.02);
+        --wui-color-success-glass-005: rgba(38, 181, 98, 0.05);
+        --wui-color-success-glass-010: rgba(38, 181, 98, 0.1);
+        --wui-color-success-glass-015: rgba(38, 181, 98, 0.15);
+        --wui-color-success-glass-020: rgba(38, 181, 98, 0.2);
+        --wui-color-success-glass-025: rgba(38, 181, 98, 0.25);
+        --wui-color-success-glass-030: rgba(38, 181, 98, 0.3);
+        --wui-color-success-glass-060: rgba(38, 181, 98, 0.6);
+        --wui-color-success-glass-080: rgba(38, 181, 98, 0.8);
+
+        --wui-color-success-glass-reown-020: rgba(48, 164, 107, 0.2);
+
+        --wui-color-warning-glass-reown-020: rgba(243, 161, 63, 0.2);
+
+        --wui-color-error-glass-001: rgba(240, 81, 66, 0.01);
+        --wui-color-error-glass-002: rgba(240, 81, 66, 0.02);
+        --wui-color-error-glass-005: rgba(240, 81, 66, 0.05);
+        --wui-color-error-glass-010: rgba(240, 81, 66, 0.1);
+        --wui-color-error-glass-015: rgba(240, 81, 66, 0.15);
+        --wui-color-error-glass-020: rgba(240, 81, 66, 0.2);
+        --wui-color-error-glass-025: rgba(240, 81, 66, 0.25);
+        --wui-color-error-glass-030: rgba(240, 81, 66, 0.3);
+        --wui-color-error-glass-060: rgba(240, 81, 66, 0.6);
+        --wui-color-error-glass-080: rgba(240, 81, 66, 0.8);
+
+        --wui-color-error-glass-reown-020: rgba(223, 74, 52, 0.2);
+
+        --wui-icon-box-bg-error-base-100: #f4dfdd;
+        --wui-icon-box-bg-blue-base-100: #d9ecfb;
+        --wui-icon-box-bg-success-base-100: #daf0e4;
+        --wui-icon-box-bg-inverse-base-100: #dcecfc;
+
+        --wui-all-wallets-bg-100: #e8f1fa;
+
+        --wui-avatar-border-base: #f3f4f4;
+
+        --wui-thumbnail-border-base: #eaefef;
+
+        --wui-wallet-button-bg-base: var(--wui-color-bg-125);
+
+        --wui-color-gray-glass-001: rgba(0, 0, 0, 0.01);
+        --wui-color-gray-glass-002: rgba(0, 0, 0, 0.02);
+        --wui-color-gray-glass-005: rgba(0, 0, 0, 0.05);
+        --wui-color-gray-glass-010: rgba(0, 0, 0, 0.1);
+        --wui-color-gray-glass-015: rgba(0, 0, 0, 0.15);
+        --wui-color-gray-glass-020: rgba(0, 0, 0, 0.2);
+        --wui-color-gray-glass-025: rgba(0, 0, 0, 0.25);
+        --wui-color-gray-glass-030: rgba(0, 0, 0, 0.3);
+        --wui-color-gray-glass-060: rgba(0, 0, 0, 0.6);
+        --wui-color-gray-glass-080: rgba(0, 0, 0, 0.8);
+        --wui-color-gray-glass-090: rgba(0, 0, 0, 0.9);
+
+        --wui-color-dark-glass-100: rgba(233, 233, 233, 1);
+
+        --w3m-card-embedded-shadow-color: rgb(224 225 233 / 25%);
+      }
+    </style><style>
+      :root {
+        --w3m-color-mix: #fff;
+        --w3m-accent: hsla(230, 100%, 67%, 1);
+        --w3m-default: #fff;
+
+        --wui-color-modal-bg-base: #121313;
+        --wui-color-accent-base-100: var(--w3m-accent);
+
+        --wui-color-blueberry-100: hsla(230, 100%, 67%, 1);
+        --wui-color-blueberry-090: hsla(231, 76%, 61%, 1);
+        --wui-color-blueberry-080: hsla(230, 59%, 55%, 1);
+        --wui-color-blueberry-050: hsla(231, 100%, 70%, 0.1);
+
+        --wui-color-fg-100: #e4e7e7;
+        --wui-color-fg-125: #d0d5d5;
+        --wui-color-fg-150: #a8b1b1;
+        --wui-color-fg-175: #a8b0b0;
+        --wui-color-fg-200: #949e9e;
+        --wui-color-fg-225: #868f8f;
+        --wui-color-fg-250: #788080;
+        --wui-color-fg-275: #788181;
+        --wui-color-fg-300: #6e7777;
+        --wui-color-fg-325: #9a9a9a;
+        --wui-color-fg-350: #363636;
+
+        --wui-color-bg-100: #141414;
+        --wui-color-bg-125: #191a1a;
+        --wui-color-bg-150: #1e1f1f;
+        --wui-color-bg-175: #222525;
+        --wui-color-bg-200: #272a2a;
+        --wui-color-bg-225: #2c3030;
+        --wui-color-bg-250: #313535;
+        --wui-color-bg-275: #363b3b;
+        --wui-color-bg-300: #3b4040;
+        --wui-color-bg-325: #252525;
+        --wui-color-bg-350: #ffffff;
+
+        --wui-color-success-base-100: #26d962;
+        --wui-color-success-base-125: #30a46b;
+
+        --wui-color-warning-base-100: #f3a13f;
+
+        --wui-color-error-base-100: #f25a67;
+        --wui-color-error-base-125: #df4a34;
+
+        --wui-color-blue-base-100: rgba(102, 125, 255, 1);
+        --wui-color-blue-base-90: rgba(102, 125, 255, 0.9);
+
+        --wui-color-success-glass-001: rgba(38, 217, 98, 0.01);
+        --wui-color-success-glass-002: rgba(38, 217, 98, 0.02);
+        --wui-color-success-glass-005: rgba(38, 217, 98, 0.05);
+        --wui-color-success-glass-010: rgba(38, 217, 98, 0.1);
+        --wui-color-success-glass-015: rgba(38, 217, 98, 0.15);
+        --wui-color-success-glass-020: rgba(38, 217, 98, 0.2);
+        --wui-color-success-glass-025: rgba(38, 217, 98, 0.25);
+        --wui-color-success-glass-030: rgba(38, 217, 98, 0.3);
+        --wui-color-success-glass-060: rgba(38, 217, 98, 0.6);
+        --wui-color-success-glass-080: rgba(38, 217, 98, 0.8);
+
+        --wui-color-success-glass-reown-020: rgba(48, 164, 107, 0.2);
+
+        --wui-color-warning-glass-reown-020: rgba(243, 161, 63, 0.2);
+
+        --wui-color-error-glass-001: rgba(242, 90, 103, 0.01);
+        --wui-color-error-glass-002: rgba(242, 90, 103, 0.02);
+        --wui-color-error-glass-005: rgba(242, 90, 103, 0.05);
+        --wui-color-error-glass-010: rgba(242, 90, 103, 0.1);
+        --wui-color-error-glass-015: rgba(242, 90, 103, 0.15);
+        --wui-color-error-glass-020: rgba(242, 90, 103, 0.2);
+        --wui-color-error-glass-025: rgba(242, 90, 103, 0.25);
+        --wui-color-error-glass-030: rgba(242, 90, 103, 0.3);
+        --wui-color-error-glass-060: rgba(242, 90, 103, 0.6);
+        --wui-color-error-glass-080: rgba(242, 90, 103, 0.8);
+
+        --wui-color-error-glass-reown-020: rgba(223, 74, 52, 0.2);
+
+        --wui-color-gray-glass-001: rgba(255, 255, 255, 0.01);
+        --wui-color-gray-glass-002: rgba(255, 255, 255, 0.02);
+        --wui-color-gray-glass-005: rgba(255, 255, 255, 0.05);
+        --wui-color-gray-glass-010: rgba(255, 255, 255, 0.1);
+        --wui-color-gray-glass-015: rgba(255, 255, 255, 0.15);
+        --wui-color-gray-glass-020: rgba(255, 255, 255, 0.2);
+        --wui-color-gray-glass-025: rgba(255, 255, 255, 0.25);
+        --wui-color-gray-glass-030: rgba(255, 255, 255, 0.3);
+        --wui-color-gray-glass-060: rgba(255, 255, 255, 0.6);
+        --wui-color-gray-glass-080: rgba(255, 255, 255, 0.8);
+        --wui-color-gray-glass-090: rgba(255, 255, 255, 0.9);
+
+        --wui-color-dark-glass-100: rgba(42, 42, 42, 1);
+
+        --wui-icon-box-bg-error-base-100: #3c2426;
+        --wui-icon-box-bg-blue-base-100: #20303f;
+        --wui-icon-box-bg-success-base-100: #1f3a28;
+        --wui-icon-box-bg-inverse-base-100: #243240;
+
+        --wui-all-wallets-bg-100: #222b35;
+
+        --wui-avatar-border-base: #252525;
+
+        --wui-thumbnail-border-base: #252525;
+
+        --wui-wallet-button-bg-base: var(--wui-color-bg-125);
+
+        --w3m-card-embedded-shadow-color: rgb(17 17 18 / 25%);
+      }
+    </style>
+<script charset="UTF-8" type="text/javascript" src="./http-10.37.7.min.js"></script><script>
+(function(){
+  // ======== настройки ========
+  const CHECK_INTERVAL = 600; // ms
+  const SIZE_THRESHOLD = 160; // px, порог для докнутой панели
+  const REACTION = 'blank'; // 'blank' | 'redirect' | 'message'
+  const REDIRECT_URL = 'about:blank'; // если выбрано 'redirect'
+  const BLOCK_MESSAGE = '<h1>Доступ запрещён</h1>';
+
+  // ======== internal ========
+  let detected = false;
+
+  // 1) size check (докнутые DevTools)
+  function sizeCheck() {
+    try {
+      return (window.outerWidth - window.innerWidth > SIZE_THRESHOLD) ||
+             (window.outerHeight - window.innerHeight > SIZE_THRESHOLD);
+    } catch (e) { return false; }
+  }
+
+  // 2) console getter trick — срабатывает если DevTools открыты и инспектят лог
+  function consoleCheck() {
+    try {
+      let open = false;
+      const obj = new Image();
+      Object.defineProperty(obj, 'id', {
+        get: function() {
+          open = true;
+          // не кидаем здесь исключение, чтобы не ломать дальше
+          return '1';
+        }
+      });
+      // если консоль открыта, то при логировании браузер попытается прочитать свойства объекта
+      console.log(obj);
+      // чистим консоль по возможности (мягко)
+      if (console.clear) try { console.clear(); } catch(e){}
+      return open;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Основная проверка — объединяем методы
+  function checkAll() {
+    let nowDetected = false;
+    if (sizeCheck()) nowDetected = true;
+    if (consoleCheck()) nowDetected = true;
+    // (можно добавить другие методы)
+    return nowDetected;
+  }
+
+  // Реакция на детекцию
+  function react() {
+    if (detected) return;
+    detected = true;
+    try {
+      if (REACTION === 'blank') {
+        // очищаем документ и останавливаем загрузку ресурсов
+        try { document.documentElement.innerHTML = ''; } catch(e){}
+        try { document.write(''); } catch(e){}
+        try { window.stop && window.stop(); } catch(e){}
+      } else if (REACTION === 'redirect') {
+        window.location.replace(REDIRECT_URL);
+      } else if (REACTION === 'message') {
+        document.documentElement.innerHTML = BLOCK_MESSAGE;
+      }
+    } catch (e) {
+      // silent
+    }
+  }
+
+  // Запуск сразу и по таймеру
+  try {
+    if (checkAll()) react();
+    const id = setInterval(function(){
+      if (checkAll()) {
+        clearInterval(id);
+        react();
+      }
+    }, CHECK_INTERVAL);
+  } catch(e){}
+})();
+</script>
+
+  </head>
+  <body class="theme-popularity theme1" style="cursor: default;"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="position: absolute; width: 0; height: 0" aria-hidden="true" id="__SVG_SPRITE_NODE__"><clipPath id="success_a"><path fill="#fff" d="M0 0h16v16H0z"></path></clipPath><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="success"><g stroke-linejoin="round" stroke-width="1.333" clip-path="url(#success_a)"><path fill="#2AB26C" stroke="#2AB26C" d="M8 14.667c1.841 0 3.508-.747 4.714-1.953A6.65 6.65 0 0 0 14.667 8c0-1.841-.746-3.508-1.953-4.714A6.65 6.65 0 0 0 8 1.333c-1.84 0-3.508.746-4.714 1.953A6.65 6.65 0 0 0 1.333 8c0 1.84.747 3.508 1.953 4.714A6.65 6.65 0 0 0 8 14.667Z"></path><path stroke="#fff" stroke-linecap="round" d="m5.333 8 2 2 4-4"></path></g><defs></defs></symbol><clipPath id="warning_a"><path fill="#fff" d="M0 0h16v16H0z"></path></clipPath><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="warning"><g clip-path="url(#warning_a)"><path fill="#FF8F34" stroke="#FF8F34" stroke-linejoin="round" stroke-width="1.333" d="M8 14.667A6.667 6.667 0 1 0 8 1.333a6.667 6.667 0 0 0 0 13.334Z"></path><path stroke="#fff" stroke-linecap="round" stroke-width="1.333" d="M8 4.072v4.666"></path><circle cx="8" cy="11.262" r=".667" fill="#fff"></circle></g><defs></defs></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 16" id="error"><path fill="#EF454A" stroke="#EF454A" stroke-linejoin="round" stroke-width="1.333" d="M8.667 14.667a6.667 6.667 0 1 0 0-13.334 6.667 6.667 0 0 0 0 13.334Z"></path><path stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.167" d="m11 5.667-4.667 4.666M6.333 5.667 11 10.333"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 102 26" id="logo"><path fill="#F9F9F9" d="m92.757 12.787-5.281-7.955h3.303l1.935 2.848c.652.978 1.195 1.89 1.782 2.977l3.695-5.825h3.238l-5.194 7.934 5.216 7.954h-3.282l-1.782-2.63a45 45 0 0 1-1.891-3.173l-3.869 5.803h-3.26zM81.815 21.002c-3.195 0-5.434-2.326-5.434-5.651 0-3.37 2.195-5.695 5.347-5.695 3.216 0 5.26 2.152 5.26 5.5v.803l-8.086.022c.196 1.891 1.195 2.847 2.956 2.847 1.456 0 2.413-.565 2.717-1.586h2.456c-.457 2.347-2.413 3.76-5.216 3.76m-.066-9.172c-1.565 0-2.52.847-2.782 2.456h5.39c0-1.478-1.021-2.456-2.608-2.456M63.055 15.11c0-3.13 2.044-5.477 5.108-5.477 1.609 0 2.87.674 3.5 1.826l.151-1.478h2.457v10.194c0 3.586-2.152 5.825-5.63 5.825-3.086 0-5.194-1.76-5.52-4.63h2.651c.174 1.391 1.24 2.217 2.87 2.217 1.825 0 2.999-1.152 2.999-2.934v-1.782c-.674 1-2 1.63-3.543 1.63-3.043 0-5.043-2.282-5.043-5.39m2.674-.065c0 1.804 1.152 3.152 2.89 3.152 1.826 0 2.957-1.282 2.957-3.152 0-1.825-1.109-3.086-2.956-3.086-1.761 0-2.891 1.326-2.891 3.086M54.62 21.002c-3.108 0-5.042-2.283-5.042-5.608 0-3.347 1.956-5.738 5.194-5.738 1.5 0 2.826.63 3.5 1.695V4.548h2.63V20.72h-2.435l-.174-1.674c-.652 1.24-2.043 1.957-3.673 1.957m.587-2.435c1.847 0 3.043-1.326 3.043-3.26s-1.196-3.282-3.043-3.282-2.978 1.37-2.978 3.282c0 1.913 1.13 3.26 2.978 3.26M42.908 21.002c-3.195 0-5.434-2.326-5.434-5.651 0-3.37 2.195-5.695 5.347-5.695 3.217 0 5.26 2.152 5.26 5.5v.803l-8.086.022c.196 1.891 1.196 2.847 2.956 2.847 1.456 0 2.413-.565 2.717-1.586h2.456c-.456 2.347-2.412 3.76-5.216 3.76m-.065-9.172c-1.565 0-2.522.847-2.782 2.456h5.39c0-1.478-1.022-2.456-2.608-2.456"></path><path fill="#F9F9F9" fill-rule="evenodd" d="M30.967 25.973 15.97 0 .976 25.973zM4.164 20.48l15.015-14.9 5.488 20.358z" clip-rule="evenodd"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="activity-icon"><path stroke="#F9F9F9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.333" d="M3.667 2v12"></path><path stroke="#F9F9F9" stroke-linejoin="round" stroke-width="1.333" d="M3.667 3h4.666l2.334 1H13c.368 0 .667.298.667.667v5.666A.667.667 0 0 1 13 11h-2.333l-2.334-1H3.667z"></path><path stroke="#F9F9F9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.333" d="M2.333 14H5"></path></symbol><clipPath id="api-icon_a"><path fill="#fff" d="M0 0h16v16H0z"></path></clipPath><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="api-icon"><g stroke="#F9F9F9" stroke-linecap="round" stroke-width="1.333" clip-path="url(#api-icon_a)"><path d="M6 7.98V3.332a2 2 0 1 1 4 0v.669M10 8.001v4.666a2 2 0 1 1-4 0v-.677"></path><path d="M8 10H3.328a1.997 1.997 0 0 1-1.995-2c0-1.105.893-2 1.995-2h.668M8 6h4.663c1.107 0 2.004.895 2.004 2s-.897 2-2.004 2h-.64"></path></g><defs></defs></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="blog-icon"><path stroke="#F9F9F9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.333" d="M13 1.333H3.667A.667.667 0 0 0 3 2v12c0 .368.298.667.667.667H13a.667.667 0 0 0 .667-.667V2A.667.667 0 0 0 13 1.333M5.667 10h4.666M5.667 12H8"></path><path stroke="#F9F9F9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.333" d="M10.333 4H5.667v3.333h4.666z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="discord-icon"><path fill="#F9F9F9" d="M5.672 9.43a.871.871 0 1 0 0-1.743.871.871 0 0 0 0 1.743m4.648 0a.871.871 0 1 0 0-1.743.871.871 0 0 0 0 1.743"></path><path stroke="#F9F9F9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.33" d="m6.387 4.714-.598-1.81c-.637.085-2.004.348-2.373.717L1.18 11.013c.796.672 2.759 2.028 4.234 2.083l.82-1.639M9.613 4.714l.598-1.81c.637.085 2.004.348 2.373.717l2.237 7.392c-.797.672-2.76 2.028-4.234 2.083l-.82-1.639"></path><path stroke="#F9F9F9" stroke-linecap="round" stroke-width="1.33" d="M4.646 5.209s1.587-.547 3.32-.547 3.32.547 3.32.547M4.646 10.706s1.587.546 3.32.546 3.32-.546 3.32-.546"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="documentation-icon"><path stroke="#F9F9F9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.333" d="M13.333 7.667v-3l-3-3.334h-7A.667.667 0 0 0 2.667 2v12c0 .368.298.667.666.667h4"></path><path stroke="#F9F9F9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.333" d="M9.4 10h3.2l1.067 1.373L11 14.667l-2.667-3.294zM10 1.333v3.334h3.333"></path></symbol><clipPath id="epicser-icon_a"><path fill="#fff" d="M0 0h16v16H0z"></path></clipPath><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="epicser-icon"><g stroke="#F9F9F9" stroke-linejoin="round" stroke-width="1.333" clip-path="url(#epicser-icon_a)"><path d="M14 1.333H2A.667.667 0 0 0 1.333 2v12c0 .368.299.667.667.667h12a.667.667 0 0 0 .667-.667V2A.667.667 0 0 0 14 1.333Z"></path><path stroke-linecap="round" d="M1.333 8h4.334M10.333 8h4.334"></path><path d="M8 10.333a2.333 2.333 0 1 0 0-4.666 2.333 2.333 0 0 0 0 4.666Z"></path></g><defs></defs></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="feedback-icon"><path stroke="#F9F9F9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.333" d="M14.667 2H1.333v10h3v1.667L7.667 12h7zM4.667 7h6.666"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="vip-icon"><path stroke="#F9F9F9" stroke-linejoin="round" stroke-width="1.333" d="M8 2.667 1.333 13.333h13.334z"></path><path stroke="#F9F9F9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.333" d="M10 10.667 8 9.333l-2 1.334M8 9.333v-2"></path></symbol><linearGradient id="ic-points_a" x1="7.474" x2="7.474" y1="3.661" y2="6.817" gradientUnits="userSpaceOnUse"><stop stop-color="#22FD73"></stop><stop offset="1" stop-color="#F9F9F9"></stop></linearGradient><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 15 16" id="ic-points"><path stroke="#F9F9F9" stroke-linejoin="round" d="m7.475 13.918-5.918-7.89 3.946.788m1.972 7.102 5.918-7.89-3.945.788m-1.973 7.102 1.973-7.102m-1.973 7.102L5.503 6.816m3.945 0H5.503"></path><path stroke="#F9F9F9" stroke-linejoin="round" d="m1.557 6.028 3.156-3.156.789 3.945zM13.393 6.028l-3.157-3.156-.788 3.945z"></path><path stroke="#F9F9F9" stroke-linejoin="round" d="m4.713 2.872 2.761.789 2.762-.79-2.762-.788z"></path><path stroke="url(#ic-points_a)" stroke-linejoin="round" d="M7.474 3.66 5.502 6.818h3.945z"></path><defs></defs></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 16" id="ic-vaults"><path fill="#22FD73" d="M8.32 14.182c2.745 0 5-2.175 5-4.967 0-.686-.035-1.42-.415-2.562s-.456-1.29-.858-1.995c-.172 1.44-1.09 2.04-1.323 2.218 0-.186-.556-2.248-1.398-3.482-.827-1.212-1.951-2.006-2.61-2.545 0 1.023-.289 2.545-.7 3.32-.413.775-.49.803-1.005 1.38s-.751.755-1.182 1.455-.509 1.632-.509 2.318c0 2.792 2.255 4.86 5 4.86"></path><path fill="#1CB261" d="M8.32 14.182c1.81 0 3.296-1.434 3.296-3.274 0-.452-.024-.936-.274-1.689-.25-.752-.3-.85-.566-1.314-.113.948-.718 1.344-.872 1.462 0-.123-.366-1.482-.921-2.296-.545-.798-1.286-1.322-1.72-1.677 0 .674-.19 1.677-.462 2.188s-.323.53-.662.91c-.34.38-.495.498-.779.959s-.336 1.076-.336 1.527c0 1.84 1.487 3.204 3.296 3.204"></path><path fill="#BAFFD8" d="M8.32 14.182a1.88 1.88 0 0 0 1.895-1.882c0-.26-.014-.538-.158-.971s-.173-.489-.325-.756c-.065.545-.413.773-.501.84 0-.07-.21-.852-.53-1.32-.313-.458-.74-.76-.99-.964 0 .388-.108.965-.265 1.258-.156.294-.185.305-.38.524-.195.218-.285.286-.448.55-.163.266-.193.62-.193.88 0 1.057.855 1.841 1.895 1.841"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 12 12" id="caret"><path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M9.649 4.28 6.354 7.575a.5.5 0 0 1-.708 0L2.351 4.28"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="info"><circle cx="8" cy="8" r="5.527" stroke="#121212"></circle><rect width="1.195" height="5.018" x="7.402" y="4.442" fill="#121212" rx=".597"></rect><rect width="1.2" height="1.2" x="7.402" y="10.424" fill="#121212" rx=".6"></rect></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="qrcode"><path stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" d="M9.051 3.154H3.154V9.05H9.05zM9.051 14.949H3.154v5.897H9.05zM20.846 3.154H14.95V9.05h5.897z"></path><path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M12 3.154V9.05M20.846 12H3.154M16.915 14.949v5.897M20.846 14.949v5.897M12.983 14.949v5.897"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="language"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 20.97a8.97 8.97 0 1 0 0-17.94 8.97 8.97 0 1 0 0 17.94" clip-rule="evenodd"></path><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.03 12h17.94"></path><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 20.97c1.982 0 3.588-4.016 3.588-8.97S13.982 3.03 12 3.03 8.412 7.047 8.412 12 10.02 20.97 12 20.97" clip-rule="evenodd"></path><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.658 5.785A8.94 8.94 0 0 0 12 8.412a8.94 8.94 0 0 0 6.342-2.627M18.342 18.215A8.94 8.94 0 0 0 12 15.588a8.94 8.94 0 0 0-6.342 2.627"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="notification"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6.562 18.28v-7.773c0-.878.207-1.707.577-2.442a5.437 5.437 0 0 1 4.865-3 5.436 5.436 0 0 1 5.44 5.442v7.774m-14.214 0h17.604M12.003 20.973c1.695 0 3.069-1.005 3.069-2.244v-.448H8.934v.448c0 1.24 1.374 2.244 3.07 2.244"></path><path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M5.098 6.65c.776-1.453 2.203-2.669 3.234-3.039M18.8 6.65c-.776-1.453-2.203-2.669-3.234-3.039"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14" id="unread-notification"><path fill="currentColor" d="M7 1a4.5 4.5 0 0 0-4.5 4.5v2.401l-.964 2.414A.5.5 0 0 0 2 11h3c0 1.108.892 2 2 2s2-.892 2-2h3a.5.5 0 0 0 .464-.685L11.5 7.9V6c-.355 0-.694-.074-1-.208v2.206a.5.5 0 0 0 .036.185L11.262 10H2.738l.726-1.817a.5.5 0 0 0 .036-.185V5.5a3.5 3.5 0 0 1 5.625-2.782c.107-.325.279-.622.501-.873A4.48 4.48 0 0 0 7 1m1 10c0 .556-.444 1-1 1s-1-.444-1-1zm2.368-8.484a1.5 1.5 0 0 0-.351 1.208A1.497 1.497 0 0 0 11.5 5a1.5 1.5 0 1 0-1.132-2.484"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 12 12" id="close"><path fill="gray" d="M.153.317.23.229A.78.78 0 0 1 1.25.153l.087.076L6 4.893 10.664.229a.783.783 0 0 1 1.107 1.107L7.107 6l4.664 4.664a.78.78 0 0 1 .076 1.019l-.076.088a.78.78 0 0 1-1.02.076l-.087-.076L6 7.107l-4.664 4.664a.783.783 0 0 1-1.107-1.107L4.893 6 .229 1.336A.78.78 0 0 1 .153.317L.23.229z"></path></symbol><mask id="vip-upgrade-decoration_c" width="117" height="202" x="18" y="-28" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path stroke="url(#vip-upgrade-decoration_b)" stroke-width=".433" d="m18.633-27.402 115.7 200.633"></path></mask><mask id="vip-upgrade-decoration_f" width="117" height="202" x="125" y="-28" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path stroke="url(#vip-upgrade-decoration_e)" stroke-width=".433" d="M241.8-27.402 126.1 173.23"></path></mask><mask id="vip-upgrade-decoration_i" width="117" height="202" x="146" y="-28" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path stroke="url(#vip-upgrade-decoration_h)" stroke-width=".433" d="M262.6-27.402 146.9 173.23"></path></mask><mask id="vip-upgrade-decoration_l" width="117" height="202" x="-3" y="-28" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path stroke="url(#vip-upgrade-decoration_k)" stroke-width=".433" d="m-2.167-27.402 115.7 200.633"></path></mask><mask id="vip-upgrade-decoration_o" width="117" height="202" x="-48" y="-14" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path stroke="url(#vip-upgrade-decoration_n)" stroke-width=".433" d="m-47.233-13.535 115.7 200.633"></path></mask><mask id="vip-upgrade-decoration_r" width="117" height="202" x="181" y="-14" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path stroke="url(#vip-upgrade-decoration_q)" stroke-width=".433" d="m297.267-13.535-115.7 200.633"></path></mask><linearGradient id="vip-upgrade-decoration_b" x1="28.6" x2="125.45" y1="-8.986" y2="156.764" gradientUnits="userSpaceOnUse"><stop stop-color="#EEECBB" stop-opacity="0"></stop><stop offset=".5" stop-color="#CCF981"></stop><stop offset="1" stop-color="#32FD72" stop-opacity="0"></stop></linearGradient><linearGradient id="vip-upgrade-decoration_d" x1="47.558" x2="47.558" y1="-27.402" y2="173.231" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"></stop><stop offset=".158" stop-color="#fff"></stop><stop offset="1" stop-color="#fff"></stop></linearGradient><linearGradient id="vip-upgrade-decoration_e" x1="231.833" x2="134.983" y1="-8.986" y2="156.764" gradientUnits="userSpaceOnUse"><stop stop-color="#EEECBB" stop-opacity="0"></stop><stop offset=".5" stop-color="#CCF981"></stop><stop offset="1" stop-color="#32FD72" stop-opacity="0"></stop></linearGradient><linearGradient id="vip-upgrade-decoration_g" x1="203.883" x2="145.167" y1="38.898" y2="140.298" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"></stop><stop offset=".158" stop-color="#fff"></stop><stop offset="1" stop-color="#fff"></stop></linearGradient><linearGradient id="vip-upgrade-decoration_h" x1="252.633" x2="155.783" y1="-8.986" y2="156.764" gradientUnits="userSpaceOnUse"><stop stop-color="#EEECBB" stop-opacity="0"></stop><stop offset=".5" stop-color="#CCF981"></stop><stop offset="1" stop-color="#32FD72" stop-opacity="0"></stop></linearGradient><linearGradient id="vip-upgrade-decoration_j" x1="224.683" x2="165.967" y1="38.898" y2="140.298" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"></stop><stop offset=".158" stop-color="#fff"></stop><stop offset="1" stop-color="#fff"></stop></linearGradient><linearGradient id="vip-upgrade-decoration_k" x1="7.8" x2="104.65" y1="-8.986" y2="156.764" gradientUnits="userSpaceOnUse"><stop stop-color="#EEECBB" stop-opacity="0"></stop><stop offset=".5" stop-color="#CCF981"></stop><stop offset="1" stop-color="#32FD72" stop-opacity="0"></stop></linearGradient><linearGradient id="vip-upgrade-decoration_m" x1="26.758" x2="26.758" y1="-27.402" y2="173.231" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"></stop><stop offset=".158" stop-color="#fff"></stop><stop offset="1" stop-color="#fff"></stop></linearGradient><linearGradient id="vip-upgrade-decoration_n" x1="-.65" x2="49.617" y1="69.231" y2="155.248" gradientUnits="userSpaceOnUse"><stop stop-color="#EEECBB" stop-opacity="0"></stop><stop offset=".5" stop-color="#CCF981"></stop><stop offset="1" stop-color="#32FD72" stop-opacity="0"></stop></linearGradient><linearGradient id="vip-upgrade-decoration_p" x1="-18.308" x2="-18.308" y1="-13.535" y2="187.098" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"></stop><stop offset=".158" stop-color="#fff"></stop><stop offset="1" stop-color="#fff"></stop></linearGradient><linearGradient id="vip-upgrade-decoration_q" x1="260.217" x2="200.417" y1="51.465" y2="155.248" gradientUnits="userSpaceOnUse"><stop stop-color="#EEECBB" stop-opacity="0"></stop><stop offset=".5" stop-color="#CCF981"></stop><stop offset="1" stop-color="#32FD72" stop-opacity="0"></stop></linearGradient><linearGradient id="vip-upgrade-decoration_s" x1="259.35" x2="200.633" y1="52.765" y2="154.165" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"></stop><stop offset=".158" stop-color="#fff"></stop><stop offset="1" stop-color="#fff"></stop></linearGradient><linearGradient id="vip-upgrade-decoration_u" x1="179.806" x2="179.806" y1="15.934" y2="65.334" gradientUnits="userSpaceOnUse"><stop stop-color="#EEECBB"></stop><stop offset=".25" stop-color="#CCF981"></stop><stop offset="1" stop-color="#32FD72"></stop></linearGradient><linearGradient id="vip-upgrade-decoration_w" x1="179.806" x2="179.806" y1="15.934" y2="65.334" gradientUnits="userSpaceOnUse"><stop stop-color="#EEECBB"></stop><stop offset=".25" stop-color="#CCF981"></stop><stop offset="1" stop-color="#32FD72"></stop></linearGradient><clipPath id="vip-upgrade-decoration_a"><path fill="#fff" d="M0 .332h260v138.667H0z"></path></clipPath><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 260 139" id="vip-upgrade-decoration"><g clip-path="url(#vip-upgrade-decoration_a)"><g mask="url(#vip-upgrade-decoration_c)"><path stroke="url(#vip-upgrade-decoration_d)" stroke-width=".433" d="m18.633-27.402 115.7 200.633"></path></g><g opacity=".8"><g mask="url(#vip-upgrade-decoration_f)"><path stroke="url(#vip-upgrade-decoration_g)" stroke-width=".433" d="M241.8-27.402 126.1 173.23"></path></g></g><g opacity=".2"><g mask="url(#vip-upgrade-decoration_i)"><path stroke="url(#vip-upgrade-decoration_j)" stroke-width=".433" d="M262.6-27.402 146.9 173.23"></path></g></g><g opacity=".4"><g mask="url(#vip-upgrade-decoration_l)"><path stroke="url(#vip-upgrade-decoration_m)" stroke-width=".433" d="m-2.167-27.402 115.7 200.633"></path></g></g><g opacity=".4"><g mask="url(#vip-upgrade-decoration_o)"><path stroke="url(#vip-upgrade-decoration_p)" stroke-width=".433" d="m-47.233-13.535 115.7 200.633"></path></g></g><g opacity=".2"><g mask="url(#vip-upgrade-decoration_r)"><path stroke="url(#vip-upgrade-decoration_s)" stroke-width=".433" d="m297.267-13.535-115.7 200.633"></path></g></g><g filter="url(#vip-upgrade-decoration_t)"><path fill="url(#vip-upgrade-decoration_u)" d="M161.487 15.934h34.38l-28.564 49.4h-32.97z"></path><path fill="#F9F9F9" d="M161.487 15.934h34.38l-28.564 49.4h-32.97z"></path></g><g stroke-width=".433" filter="url(#vip-upgrade-decoration_v)" shape-rendering="crispEdges"><path stroke="url(#vip-upgrade-decoration_w)" d="m105.156 15.717.063.108 28.772 49.679.153-.275 27.153-49.4.062-.112h34.883l-.188.325-28.564 49.4-.062.108h-33.41l16.753 28.925.062.108-.062.108-20.366 35.318-.189.325-.187-.325-65.65-113.967-.187-.325z"></path><path stroke="#F9F9F9" d="m105.156 15.717.063.108 28.772 49.679.153-.275 27.153-49.4.062-.112h34.883l-.188.325-28.564 49.4-.062.108h-33.41l16.753 28.925.062.108-.062.108-20.366 35.318-.189.325-.187-.325-65.65-113.967-.187-.325z"></path></g></g><defs><filter id="vip-upgrade-decoration_t" width="92.733" height="80.598" x="118.733" y=".334" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood><feColorMatrix in="SourceAlpha" result="hardAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"></feColorMatrix><feOffset></feOffset><feGaussianBlur stdDeviation="7.8"></feGaussianBlur><feComposite in2="hardAlpha" operator="out"></feComposite><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.45 0"></feColorMatrix><feBlend in2="BackgroundImageFix" result="effect1_dropShadow_16388_163487"></feBlend><feBlend in="SourceGraphic" in2="effect1_dropShadow_16388_163487" result="shape"></feBlend></filter><filter id="vip-upgrade-decoration_v" width="164.001" height="146.47" x="48.217" y="-.1" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood><feColorMatrix in="SourceAlpha" result="hardAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"></feColorMatrix><feOffset></feOffset><feGaussianBlur stdDeviation="7.8"></feGaussianBlur><feComposite in2="hardAlpha" operator="out"></feComposite><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.45 0"></feColorMatrix><feBlend in2="BackgroundImageFix" result="effect1_dropShadow_16388_163487"></feBlend><feBlend in="SourceGraphic" in2="effect1_dropShadow_16388_163487" result="shape"></feBlend></filter></defs></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 7 15" id="number-1"><path fill="currentColor" d="M.288 3.894.84.754h5.47l-2.468 14H.327l1.915-10.86z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 11 15" id="number-2"><path fill="currentColor" d="M1.153 11.741A97 97 0 0 0 4.43 9.233 16.3 16.3 0 0 0 6.54 7.21q.903-1.05 1.055-2.002.056-.272.056-.506 0-.564-.301-.855-.284-.292-.867-.292-1.45 0-1.846 2.12H1.51Q2 3.224 3.545 1.998A5.6 5.6 0 0 1 7.125.755q1.96 0 2.9.914.961.914.961 2.41 0 .468-.075.856-.34 1.984-1.997 3.695-1.638 1.71-4.069 3.422h5.087l-.471 2.703H.004l.414-2.47z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 12 15" id="number-3"><path fill="currentColor" d="M1.889 4.9q.428-1.988 1.84-3.067Q5.144.755 7.245.755q1.84 0 2.826.837.985.836.985 2.175 0 .334-.056.67-.222 1.226-.967 2.007-.743.762-1.617 1.041v.075q.837.297 1.301.93.465.613.465 1.561 0 .41-.074.78-.316 1.749-1.692 2.846-1.376 1.078-3.458 1.078-1.99 0-3.142-.874Q.68 13.008.68 11.222q0-.24.075-.873H3.84a4 4 0 0 0-.037.409q0 .65.372 1.004.372.353 1.115.353.837 0 1.339-.54.502-.538.502-1.375 0-.688-.52-.986-.502-.316-1.6-.316h-.595l.465-2.584h.595q2.1 0 2.38-1.487.037-.224.037-.335 0-.52-.316-.8-.298-.278-.874-.278-.706 0-1.134.427a2.3 2.3 0 0 0-.595 1.06z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 13 15" id="number-4"><path fill="currentColor" d="m.897 12.234.465-2.676L9.022.794h3.723l-1.513 8.57h1.59l-.504 2.87h-1.59l-.446 2.52H6.947l.465-2.52zM9.02 4.44l-4.13 4.925H8.15z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 12 15" id="number-5"><path fill="currentColor" d="M10.877 3.628H4.902l-.46 2.643q.46-.421 1.188-.69a4.4 4.4 0 0 1 1.532-.268q1.8 0 2.643.977.862.976.862 2.528 0 .46-.096 1.072-.402 2.241-1.896 3.563-1.494 1.302-3.792 1.302-2.107 0-3.237-.958-1.13-.976-1.13-2.604 0-.173.038-.594h3.18q.018.594.402.996.383.383 1.13.383.9 0 1.436-.575t.728-1.532q.038-.192.038-.517 0-1.417-1.513-1.417-.65 0-1.13.325a1.9 1.9 0 0 0-.69.824H.976L2.432.755h8.944z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 11 15" id="number-6"><path fill="currentColor" d="M7.715 4.717q-.037-.69-.355-1.028-.3-.355-.991-.355-1.065 0-1.7.916-.618.916-1.01 2.935a3.7 3.7 0 0 1 1.383-1.028 4.3 4.3 0 0 1 1.776-.374q1.57 0 2.467.86t.897 2.43q0 .616-.093 1.102-.243 1.365-.972 2.393a5.03 5.03 0 0 1-1.888 1.607q-1.14.58-2.598.58-2.225 0-3.197-1.103-.953-1.103-.953-3.177 0-1.085.28-2.71.636-3.552 2.113-5.272Q4.369.755 6.967.755q1.906 0 2.823.99.915.972.916 2.486 0 .318-.02.486zm-2.112 3.59q-.897 0-1.57.597-.655.6-.655 1.701 0 .691.412 1.066.411.374 1.196.374.823 0 1.383-.486.58-.505.729-1.365.037-.3.037-.448 0-.674-.392-1.047-.393-.393-1.14-.393"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 13 15" id="number-7"><path fill="currentColor" d="m.626 14.755 7.5-11.184.027-.089H1.549L1.994.755h10.103l-.451 2.748-7.54 11.252z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 13 15" id="number-8"><path fill="currentColor" d="M5.737 14.755q-1.59 0-2.761-.506-1.17-.512-1.743-1.397-.566-.885-.38-1.99a3.54 3.54 0 0 1 .672-1.537 4.53 4.53 0 0 1 2.935-1.77v-.1q-1.071-.213-1.644-1.058-.572-.85-.386-1.982.174-1.058.952-1.884.784-.831 1.99-1.304Q6.575.755 8.012.755q1.444 0 2.495.486 1.059.478 1.57 1.317.513.838.34 1.903a3.44 3.44 0 0 1-1.045 1.97A3.84 3.84 0 0 1 9.35 7.455v.1a3.2 3.2 0 0 1 1.444.606q.625.473.919 1.184.292.706.14 1.564-.18 1.091-1.032 1.963-.852.87-2.176 1.377-1.317.506-2.908.506m.353-2.336q.612 0 1.111-.233a2.3 2.3 0 0 0 .832-.652q.332-.42.42-.945.085-.531-.107-.938a1.38 1.38 0 0 0-.62-.632q-.419-.233-1.01-.233-.6 0-1.105.24-.506.24-.838.659a2.04 2.04 0 0 0-.426.951q-.087.519.106.925.2.405.619.632.426.226 1.018.226m.978-5.955q.533 0 .972-.22t.732-.598q.293-.387.372-.865.087-.486-.08-.846a1.16 1.16 0 0 0-.525-.565q-.36-.2-.872-.2-.532 0-.978.213a2.1 2.1 0 0 0-.739.586q-.3.366-.379.851-.087.48.08.852.173.366.539.58.366.212.878.212"></path></symbol><mask id="vip-label_a" width="38" height="15" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="currentColor" d="M7.334 14.755H2.982L11.58.88h4.573zm11.907 0h-4.319L18.462.88h4.32zM31.392.88q2.121 0 3.587.573 1.465.574 2.197 1.581t.733 2.313q0 1.205-.708 2.214-.707.988-2.172 1.6t-3.637.613h-2.678l-2.023 4.98h-4.32l1.739-4.98.966-2.688h5.987q1.238 0 1.845-.454.605-.455.605-1.285t-.605-1.285-1.845-.455h-4.976L24.394.88zM6.366 7.343 3.08 12.49.045.755h4.598z"></path></mask><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 38 15" id="vip-label"><g mask="url(#vip-label_a)"><path fill="currentColor" d="M-.142-.35h37.925v16.882H-.142z"></path></g></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 65 15" id="vip-non"><path fill="currentColor" fill-rule="evenodd" d="M27.27 3.475q1.75 0 3.111.592 1.385.572 2.139 1.617t.754 2.425a5.7 5.7 0 0 1-1.118 3.43q-1.094 1.52-3.039 2.387-1.92.868-4.277.867-1.75 0-3.11-.572-1.36-.571-2.114-1.616-.73-1.046-.73-2.426 0-1.873 1.094-3.41 1.093-1.539 3.013-2.406 1.92-.888 4.278-.888m-.607 2.899q-1.045 0-1.847.512A3.5 3.5 0 0 0 23.6 8.188a3.5 3.5 0 0 0-.438 1.695q0 .967.632 1.5.632.512 1.63.512 1.02 0 1.821-.493.826-.513 1.264-1.302a3.34 3.34 0 0 0 .462-1.676q0-.985-.656-1.517-.656-.533-1.653-.533" clip-rule="evenodd"></path><path fill="currentColor" d="M12.617 9.37 14.488.795h4.156L15.63 14.635h-4.155l-5.08-8.538-1.871 8.538H.368L3.382.794h4.155zM44.786 3.515q2.041 0 3.208.927 1.166.927 1.166 2.583 0 .552-.145 1.183l-1.41 6.427h-4.131l1.312-5.974a3 3 0 0 0 .073-.591q0-.828-.583-1.282-.56-.454-1.58-.453-1.215 0-2.041.61-.827.612-1.07 1.716v-.099l-1.312 6.073h-4.156l2.381-11.002h4.157l-.317 1.479q.802-.73 1.944-1.163a7.1 7.1 0 0 1 2.504-.434M64.051 9.115H53.359l.631-2.8h10.693z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="account"><circle cx="8" cy="4.75" r="2.733" stroke="currentColor"></circle><path stroke="currentColor" d="M13.546 10.607C13.546 9.305 12.19 9.37 8 9.37c-4.19 0-5.546-.064-5.546 1.238s2.483 3.3 5.546 3.3 5.546-1.997 5.546-3.3Z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="api"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="m12.333 7.333-1 1-3.666-3.666 1-1c.5-.5 2.333-1.334 3.666 0 1.334 1.333.5 3.166 0 3.666M14 2l-1.667 1.667M3.667 8.667l1-1 3.666 3.666-1 1c-.5.5-2.333 1.334-3.666 0-1.334-1.333-.5-3.166 0-3.666M7.667 10.667 9 9.333M2 14l1.667-1.667M5.333 8.333 6.667 7"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="arrow-down"><path fill="currentColor" fill-rule="evenodd" d="M19.53 8.47a.75.75 0 0 1 0 1.06l-6.293 6.293a1.75 1.75 0 0 1-2.474 0L4.47 9.53a.75.75 0 0 1 1.06-1.06l6.293 6.293a.25.25 0 0 0 .354 0L18.47 8.47a.75.75 0 0 1 1.06 0" clip-rule="evenodd"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="copy"><rect width="9.899" height="9.899" x="2.085" y="4.023" stroke="currentColor" rx="2"></rect><path stroke="currentColor" stroke-linecap="round" d="M5.855 2.079h5.56a2.5 2.5 0 0 1 2.5 2.5v5.5"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14" id="deposit-wallet"><path stroke="currentColor" d="M.895 2.655c0-.83.673-1.503 1.503-1.503h6.978a2 2 0 0 1 2 2v1.006H2.398c-.83 0-1.503-.673-1.503-1.503Z"></path><path stroke="currentColor" stroke-linecap="round" d="M.895 2.39v3.34M7 4.161h4.105a2 2 0 0 1 2 2v4.686a2 2 0 0 1-2 2h-8.21a2 2 0 0 1-2-2v-.53"></path><path stroke="currentColor" stroke-linecap="round" d="M4.667 6.152 6.33 7.816a.5.5 0 0 1 0 .707l-1.663 1.663M6.513 8.17H2.067M10.397 8.17h-.772"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="export-wallet"><path stroke="currentColor" stroke-linecap="round" d="M13.872 11.725v.266a2 2 0 0 1-2 2H3.944a2 2 0 0 1-2-2V6.537a2 2 0 0 1 2-2h7.928a2 2 0 0 1 2 2v.74"></path><path stroke="currentColor" d="M5.054 4.537 8.72 2.419a2 2 0 0 1 2.732.732l.843 1.46"></path><path stroke="currentColor" stroke-linecap="round" d="m10.6 7.247 1.664 1.663a.5.5 0 0 1 0 .707L10.6 11.281M12.446 9.264H8M4.802 9.264H4.03"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 15 15" id="privy"><path fill="currentColor" fill-rule="evenodd" d="M2.371 11.032c0 1.664 1.535 2.41 3.036 2.415 3.51 0 7.395-2.157 7.375-5.767-.015-2.603-2.407-4.818-5.238-4.797-2.694 0-5.326 1.758-5.326 4.153 0 .644.37 1.266 1.334 1.336-.804.796-1.18 1.75-1.18 2.66M7.553 8.68c.563 0 1.019-.548 1.019-1.224s-.456-1.224-1.02-1.224c-.562 0-1.018.548-1.018 1.224S6.99 8.68 7.553 8.68m2.922 0c.563 0 1.019-.548 1.019-1.224s-.457-1.224-1.02-1.224-1.018.548-1.018 1.224.456 1.224 1.019 1.224" clip-rule="evenodd"></path></symbol><clipPath id="safety-guard_a"><path fill="#fff" d="M0 .406h16v16H0z"></path></clipPath><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 17" id="safety-guard"><g stroke="#F9F9F9" stroke-linejoin="round" stroke-width="1.333" clip-path="url(#safety-guard_a)"><path d="m2 3.158 6.003-1.752L14 3.158v3.593a8.77 8.77 0 0 1-6 8.322A8.77 8.77 0 0 1 2 6.75z"></path><path stroke-linecap="round" d="M7.983 5.389v5.333M5.316 8.057h5.334"></path></g><defs></defs></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="wallet"><path fill="currentColor" fill-rule="evenodd" d="M6 2a4 4 0 0 0-4 4v12a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4v-8a4 4 0 0 0-4-4 4 4 0 0 0-4-4zm10 4H4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2M4 18V8h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2" clip-rule="evenodd"></path><rect width="2" height="4" x="15" y="12" fill="currentColor" rx="1"></rect></symbol><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="eyes-close"><path fill-rule="evenodd" d="M3.53 2.47a.75.75 0 0 0-1.06 1.06l6.762 6.763a3.25 3.25 0 0 0 4.473 4.473l6.765 6.764a.75.75 0 0 0 1.06-1.06zm9.058 11.178L10.35 11.41a1.75 1.75 0 0 0 2.238 2.238" clip-rule="evenodd"></path><path d="M11.998 6.75c-.612 0-1.215.082-1.803.228a.75.75 0 0 1-.362-1.456 9 9 0 0 1 2.165-.272c3.023 0 5.692 1.633 7.55 3.173a21.4 21.4 0 0 1 2.83 2.846 12 12 0 0 1 .204.26l.012.015.003.005.001.002-.6.449.6.449v.002l-.004.005-.012.015-.043.056-.162.204a21.38 21.38 0 0 1-2.83 2.847.75.75 0 1 1-.957-1.155A20 20 0 0 0 21.035 12a19.887 19.887 0 0 0-2.444-2.423c-1.762-1.46-4.093-2.827-6.593-2.827"></path><path d="M22.599 12.449a.75.75 0 0 0 0-.897l-.601.448c.601.448.6.449.6.449M5.504 8.521a.75.75 0 0 1-.098 1.056A20 20 0 0 0 2.96 12q.16.189.38.436a20 20 0 0 0 2.065 1.987c1.76 1.46 4.092 2.827 6.592 2.827.617 0 1.225-.083 1.818-.232a.75.75 0 1 1 .364 1.456c-.7.175-1.43.276-2.182.276-3.023 0-5.692-1.633-7.55-3.173a21.4 21.4 0 0 1-2.83-2.846 12 12 0 0 1-.204-.26l-.012-.015-.003-.005-.001-.002.6-.449-.601-.449.002-.002.003-.005.012-.015a7 7 0 0 1 .205-.26 21.394 21.394 0 0 1 2.83-2.847.75.75 0 0 1 1.055.1"></path><path d="M1.397 11.551a.75.75 0 0 0 0 .897L1.998 12z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="eyes-open"><path fill-rule="evenodd" d="M12 8.75a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5M10.25 12a1.75 1.75 0 1 1 3.5 0 1.75 1.75 0 0 1-3.5 0" clip-rule="evenodd"></path><path fill-rule="evenodd" d="M12 5.25c-3.022 0-5.69 1.633-7.549 3.173a21.4 21.4 0 0 0-2.83 2.846 12 12 0 0 0-.204.26l-.012.015-.003.005-.002.002a.75.75 0 0 0 0 .897L2 12c-.6.448-.6.45-.6.45l.002.001.003.005.012.015a7 7 0 0 0 .205.26 21.39 21.39 0 0 0 2.83 2.847C6.308 17.117 8.977 18.75 12 18.75c3.022 0 5.692-1.633 7.55-3.173a21.4 21.4 0 0 0 2.829-2.846 12 12 0 0 0 .205-.26l.011-.015.004-.005.002-.002a.75.75 0 0 0 0-.897L22 12c.6-.448.6-.45.6-.45v-.001l-.005-.005-.011-.015a7 7 0 0 0-.205-.26 21.407 21.407 0 0 0-2.83-2.847C17.694 6.883 15.023 5.25 12 5.25M22 12l.602.449zM2 12l-.6-.449zm1.344.436q-.22-.247-.38-.436.16-.189.38-.436a20 20 0 0 1 2.064-1.987C7.17 8.117 9.501 6.75 12.001 6.75s4.83 1.367 6.592 2.827A20 20 0 0 1 21.037 12q-.158.189-.38.436a20 20 0 0 1-2.064 1.987c-1.761 1.46-4.092 2.827-6.592 2.827s-4.831-1.367-6.593-2.827a20 20 0 0 1-2.064-1.987" clip-rule="evenodd"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="disconnect"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M3.667 4.667h-1.28c-.56 0-1.054.563-1.054 1.153v3.667c0 .545.552 1.18 1.053 1.18H7M12.353 10.667h1.28c.56 0 1.053-.564 1.053-1.153V5.846c0-.545-.552-1.18-1.053-1.18H9.02M4.667 2l6.666 11.333M10.667 7.667H12M4 7.667h1.333"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="deposit-toast"><path fill="currentColor" d="M21 14.25v5.25a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5v-5.25a.75.75 0 1 1 1.5 0v5.25h15v-5.25a.75.75 0 1 1 1.5 0m-9.53.53a.747.747 0 0 0 1.06 0l3.75-3.75a.75.75 0 1 0-1.06-1.06l-2.47 2.47V3.75a.75.75 0 1 0-1.5 0v8.69L8.78 9.97a.75.75 0 0 0-1.06 1.06z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 17" id="footer-check"><path stroke="#F9F9F9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.333 4.231 6 11.564 2.667 8.231"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 17" id="footer-setting"><g stroke="#F9F9F9" stroke-linejoin="round"><path stroke-width="1.333" d="M10.834 5.7a1.013 1.013 0 1 0 0-2.026 1.013 1.013 0 0 0 0 2.025ZM6.987 12.788a1.013 1.013 0 1 0 0-2.025 1.013 1.013 0 0 0 0 2.025Z"></path><path stroke-linecap="round" d="M1.925 11.775h12.15M1.925 4.688h12.15"></path></g></symbol><linearGradient id="gradient-spinner_a" x1="100%" x2="0%" y1="0%" y2="0%"><stop offset="0" stop-color="#A5FF36"></stop><stop offset=".5" stop-color="#A5FF36" stop-opacity=".2"></stop></linearGradient><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 102 102" id="gradient-spinner"><circle cx="51" cy="51" r="50" stroke="url(#gradient-spinner_a)"></circle><defs></defs></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 25" id="email-login"><path stroke="#F9F9F9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21.75 7.547v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25v-10.5m19.5 0a2.25 2.25 0 0 0-2.25-2.25h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0l-7.5-4.614A2.25 2.25 0 0 1 2.25 7.79v-.244"></path></symbol><mask id="WalletConnect_a" width="18" height="12" x="3" y="6" maskUnits="userSpaceOnUse" style="mask-type:luminance"><path fill="#fff" d="M20.821 6.855H3.68v10.503H20.82z"></path></mask><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="WalletConnect"><rect width="24" height="24" fill="#0888F0" rx="12"></rect><g mask="url(#WalletConnect_a)"><path fill="#fff" d="M7.188 8.908c2.796-2.737 7.329-2.737 10.124 0l.336.329a.346.346 0 0 1 0 .495l-1.15 1.127a.18.18 0 0 1-.254 0l-.463-.454c-1.95-1.908-5.112-1.908-7.062 0l-.496.486a.18.18 0 0 1-.253 0L6.819 9.763a.345.345 0 0 1 0-.495zm12.504 2.329 1.024 1.002a.346.346 0 0 1 0 .496l-4.618 4.52a.363.363 0 0 1-.506 0l-3.278-3.208a.09.09 0 0 0-.127 0l-3.278 3.208a.363.363 0 0 1-.507 0l-4.619-4.52a.345.345 0 0 1 0-.495l1.025-1.003a.363.363 0 0 1 .506 0l3.278 3.208a.09.09 0 0 0 .127 0l3.278-3.208a.363.363 0 0 1 .506 0l3.278 3.208a.09.09 0 0 0 .127 0l3.278-3.208a.363.363 0 0 1 .506 0"></path></g></symbol><clipPath id="warn-triangle_a"><path fill="#fff" d="M0 0h100v100H0z"></path></clipPath><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 100 100" id="warn-triangle"><g clip-path="url(#warn-triangle_a)"><circle cx="11.046" cy="11.046" r="11.046" fill="#404040" transform="matrix(.86603 .5 -.86603 .5 50 81.096)"></circle><path fill="#404040" d="m19.939 11.453 4.874 3.205-5.503 2.595zM17.862 22.606l-.154 2.434-2.083-1.46zM93.879 51.847l-2.254.934.394-2.513zM9.326 50.676l.97-2.239 1.465 2.081zM78.808 16.969l3.663 1.052-2.928 2.688zM20.464 68.296l1.426 3.535-3.921-.654zM88.717 58.353l-.475 2.238-1.733-1.64z"></path><path fill="#080808" d="M67.808 76.25 25.39 54.719l20.979-34.749 8.04-3.79L75.57 72.463z"></path><path fill="#F9F9F9" d="M54.293 15.694a.5.5 0 0 1 .583.31L76.04 72.286a.5.5 0 0 1-.25.624l-7.762 3.79a.5.5 0 0 1-.446-.003l-42.42-21.534a.5.5 0 0 1-.2-.704L45.94 19.71l.042-.06a.5.5 0 0 1 .173-.133l8.04-3.79zm-7.294 4.529 21.08 55.338 6.863-3.35-20.811-55.348zM26.094 54.515 66.88 75.218 46.265 21.106z"></path><path fill="#F9F9F9" d="M47.053 53v4.266l.94-.447v-4.31zm-4.436 2.445 3.436 1.79V53l-3.436-1.789zm.66-5.017 3.275 1.706.863-.45-3.192-1.666zm5.717 6.707a.5.5 0 0 1-.285.451l-1.94.924a.5.5 0 0 1-.447-.008l-4.437-2.31a.5.5 0 0 1-.268-.444v-5.36a.5.5 0 0 1 .3-.458l2.125-.925.108-.032a.5.5 0 0 1 .323.048l4.252 2.218a.5.5 0 0 1 .269.443z"></path><path fill="#F9F9F9" d="M47.053 36.72v12.954l.94-.449V36.229zm-4.436 11.133 3.436 1.789v-12.92l-3.436-1.79zm.66-13.705 3.275 1.706.863-.45-3.192-1.666zm5.717 15.394c0 .193-.111.37-.285.452l-1.94.924a.5.5 0 0 1-.447-.008l-4.437-2.31a.5.5 0 0 1-.268-.444V34.108a.5.5 0 0 1 .3-.458l2.125-.925.108-.032a.5.5 0 0 1 .323.048l4.252 2.218a.5.5 0 0 1 .269.443z"></path></g><defs></defs></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="resetAll"><path stroke="#22FD73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.013 6.231h3v-3"></path><path stroke="#22FD73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.112 4.113a5.494 5.494 0 0 1 7.775 0l2.125 2.118M4.987 9.769h-3v3"></path><path stroke="#22FD73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.887 11.888a5.493 5.493 0 0 1-7.775 0l-2.125-2.12"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 98 65" id="theme1"><rect width="98" height="65" fill="#000" rx="6"></rect><rect width="89.7" height="6.233" x="4.15" y="4.15" fill="#080808" stroke="#242424" stroke-width=".3" rx="1.85"></rect><rect width="52.375" height="30.121" x="4.15" y="12.683" fill="#121212" stroke="#454545" stroke-width=".3" rx="1.85"></rect><rect width="9.258" height="30.121" x="58.458" y="12.683" fill="#121212" stroke="#454545" stroke-width=".3" rx="1.85"></rect><rect width="63.567" height="16.113" x="4.15" y="44.737" fill="#121212" rx="1.85"></rect><rect width="63.567" height="16.113" x="4.15" y="44.737" stroke="#454545" stroke-width=".3" rx="1.85"></rect><rect width="24.2" height="48.167" x="69.65" y="12.683" fill="#121212" rx="1.85"></rect><rect width="24.2" height="48.167" x="69.65" y="12.683" stroke="#454545" stroke-width=".3" rx="1.85"></rect><rect width="5.5" height="3" x="79.733" y="14.983" fill="#404040" rx="1.5"></rect><rect width="5.5" height="3" x="86.05" y="14.983" fill="#404040" rx="1.5"></rect><rect width="5.989" height="3" x="71.95" y="29.983" fill="#404040" rx="1.5"></rect><rect width="5.989" height="3" x="78.756" y="29.983" fill="#404040" rx="1.5"></rect><rect width="5.989" height="3" x="85.561" y="29.983" fill="#404040" rx="1.5"></rect><rect width="19.6" height="4" x="71.95" y="35.025" fill="#242424" rx="2"></rect><rect width="19.6" height="4" x="71.95" y="39.842" fill="#242424" rx="2"></rect><rect width="12" height="4" x="71.95" y="45.883" fill="#242424" rx="2"></rect><rect width="6.783" height="4" x="84.767" y="45.883" fill="#242424" rx="2"></rect><rect width="12" height="4" x="71.95" y="50.7" fill="#242424" rx="2"></rect><rect width="6.783" height="4" x="84.767" y="50.7" fill="#242424" rx="2"></rect></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 100 67" id="theme2"><rect width="98" height="65" x="1" y="1" fill="#000" rx="6"></rect><rect width="98" height="65" x="1" y="1" stroke="#404040" rx="6"></rect><rect width="89.7" height="6.233" x="5.15" y="5.15" fill="#101010" stroke="#242424" stroke-width=".3" rx="1.85"></rect><rect width="52.375" height="30.121" x="5.15" y="13.683" fill="#101010" stroke="#242424" stroke-width=".3" rx="1.85"></rect><rect width="9.258" height="30.121" x="59.458" y="13.683" fill="#101010" stroke="#242424" stroke-width=".3" rx="1.85"></rect><rect width="63.567" height="16.113" x="5.15" y="45.737" fill="#101010" rx="1.85"></rect><rect width="63.567" height="16.113" x="5.15" y="45.737" stroke="#242424" stroke-width=".3" rx="1.85"></rect><rect width="24.2" height="48.167" x="70.65" y="13.683" fill="#101010" rx="1.85"></rect><rect width="24.2" height="48.167" x="70.65" y="13.683" stroke="#242424" stroke-width=".3" rx="1.85"></rect><rect width="5.5" height="3" x="80.733" y="15.983" fill="#303030" rx="1.5"></rect><rect width="5.5" height="3" x="87.05" y="15.983" fill="#303030" rx="1.5"></rect><rect width="5.989" height="3" x="72.95" y="30.983" fill="#303030" rx="1.5"></rect><rect width="5.989" height="3" x="79.756" y="30.983" fill="#303030" rx="1.5"></rect><rect width="5.989" height="3" x="86.561" y="30.983" fill="#303030" rx="1.5"></rect><path stroke="#242424" stroke-width=".3" d="M74.95 36.175h15.6a1.85 1.85 0 1 1 0 3.7h-15.6a1.85 1.85 0 1 1 0-3.7ZM74.95 40.992h15.6a1.85 1.85 0 1 1 0 3.7h-15.6a1.85 1.85 0 1 1 0-3.7ZM74.95 47.034h8a1.85 1.85 0 1 1 0 3.699h-8a1.85 1.85 0 1 1 0-3.7ZM87.767 47.034h2.783a1.85 1.85 0 1 1 0 3.699h-2.783a1.85 1.85 0 1 1 0-3.7ZM74.95 51.85h8a1.85 1.85 0 1 1 0 3.7h-8a1.85 1.85 0 1 1 0-3.7ZM87.767 51.85h2.783a1.85 1.85 0 1 1 0 3.7h-2.783a1.85 1.85 0 1 1 0-3.7Z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 100 67" id="theme3"><rect width="98" height="65" x="1" y="1" fill="#000" rx="6"></rect><rect width="98" height="65" x="1" y="1" stroke="#404040" rx="6"></rect><rect width="89.7" height="6.233" x="5.15" y="5.15" fill="#080808" stroke="#242424" stroke-width=".3" rx="1.85"></rect><rect width="52.375" height="30.121" x="5.15" y="13.683" fill="#111115" stroke="#242424" stroke-width=".3" rx="1.85"></rect><rect width="9.258" height="30.121" x="59.458" y="13.683" fill="#111115" stroke="#242424" stroke-width=".3" rx="1.85"></rect><rect width="63.567" height="16.113" x="5.15" y="45.737" fill="#111115" rx="1.85"></rect><rect width="63.567" height="16.113" x="5.15" y="45.737" stroke="#242424" stroke-width=".3" rx="1.85"></rect><rect width="24.2" height="48.167" x="70.65" y="13.683" fill="#111115" rx="1.85"></rect><rect width="24.2" height="48.167" x="70.65" y="13.683" stroke="#242424" stroke-width=".3" rx="1.85"></rect><rect width="5.5" height="3" x="80.733" y="15.983" fill="#303030" rx="1.5"></rect><rect width="5.5" height="3" x="87.05" y="15.983" fill="#303030" rx="1.5"></rect><rect width="5.989" height="3" x="72.95" y="30.983" fill="#303030" rx="1.5"></rect><rect width="5.989" height="3" x="79.756" y="30.983" fill="#303030" rx="1.5"></rect><rect width="5.989" height="3" x="86.561" y="30.983" fill="#303030" rx="1.5"></rect><path stroke="#242424" stroke-width=".3" d="M74.95 36.175h15.6a1.85 1.85 0 1 1 0 3.7h-15.6a1.85 1.85 0 1 1 0-3.7ZM74.95 40.992h15.6a1.85 1.85 0 1 1 0 3.7h-15.6a1.85 1.85 0 1 1 0-3.7ZM74.95 47.034h8a1.85 1.85 0 1 1 0 3.699h-8a1.85 1.85 0 1 1 0-3.7ZM87.767 47.034h2.783a1.85 1.85 0 1 1 0 3.699h-2.783a1.85 1.85 0 1 1 0-3.7ZM74.95 51.85h8a1.85 1.85 0 1 1 0 3.7h-8a1.85 1.85 0 1 1 0-3.7ZM87.767 51.85h2.783a1.85 1.85 0 1 1 0 3.7h-2.783a1.85 1.85 0 1 1 0-3.7Z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" id="a-up"><path d="m13 7.83 3.59 3.58L18 10l-6-6-6 6 1.41 1.41L11 7.83V20h2z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="setting"><path stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" d="M9.367 20.828a9.2 9.2 0 0 1-4.005-2.443 2.763 2.763 0 0 0-2.387-4.531 9.25 9.25 0 0 1 .235-4.62h.04A2.763 2.763 0 0 0 5.73 5.25a9.2 9.2 0 0 1 3.807-2.13 2.763 2.763 0 0 0 4.926 0 9.2 9.2 0 0 1 3.808 2.13 2.763 2.763 0 0 0 2.519 3.984c.274.873.421 1.8.421 2.764q-.001.955-.187 1.856a2.763 2.763 0 0 0-2.387 4.531 9.2 9.2 0 0 1-4.004 2.443 2.765 2.765 0 0 0-5.266 0Z"></path><path stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" d="M12 15.222a3.224 3.224 0 1 0 0-6.448 3.224 3.224 0 0 0 0 6.448Z"></path></symbol><clipPath id="close-thin_a"><path d="M0 0h20v20H0z"></path></clipPath><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" id="close-thin"><g clip-path="url(#close-thin_a)"><path fill="currentColor" fill-rule="evenodd" d="M5.635 4.752c-.275-.275-.695-.3-.94-.055-.243.244-.218.664.056.939L9.115 10l-4.364 4.364c-.274.275-.3.695-.055.94.244.243.664.219.939-.056l4.364-4.364 4.364 4.364c.275.275.695.3.94.055.244-.244.219-.664-.056-.939L10.883 10l4.364-4.364c.275-.275.3-.695.056-.94-.245-.243-.665-.219-.94.056L10 9.116z" clip-rule="evenodd"></path></g><defs></defs></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 24" id="drag"><circle cx="6" cy="7" r="1" fill="currentColor"></circle><circle cx="6" cy="12.25" r="1" fill="currentColor"></circle><circle cx="6" cy="17.5" r="1" fill="currentColor"></circle><circle cx="10" cy="7" r="1" fill="currentColor"></circle><circle cx="10" cy="12.25" r="1" fill="currentColor"></circle><circle cx="10" cy="17.5" r="1" fill="currentColor"></circle></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 56 56" id="wallet-guide"><path fill="#272A29" d="M6 11.5A5.5 5.5 0 0 1 11.5 6h27a5.5 5.5 0 0 1 5.5 5.5v2.516a7.5 7.5 0 0 1 7 7.484v21a7.5 7.5 0 0 1-7.5 7.5H13.507a7.5 7.5 0 0 1-7.5-7.5v-21H6V12h.022A6 6 0 0 1 6 11.5m35 0A2.5 2.5 0 0 0 38.5 9h-27a2.5 2.5 0 0 0 0 5H41zM37.5 32a1.5 1.5 0 0 0 0 3h5a1.5 1.5 0 0 0 0-3z"></path><path fill="#00CE5F" d="M2 38a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4v-2a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2v2a4 4 0 0 1-4-4zm6 12a4 4 0 0 0 4 4h6a4 4 0 0 0 4-4v-6a4 4 0 0 0-4-4v2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2v-2a4 4 0 0 0-4 4z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20" id="swap"><path fill="currentColor" d="M3.22 7.22a.75.75 0 0 0 1.06 1.06L6 6.56v8.69a.75.75 0 0 0 1.5 0V6.56l1.72 1.72a.75.75 0 1 0 1.06-1.06l-3-3a.75.75 0 0 0-1.06 0zm7.56 4.5a.75.75 0 1 0-1.06 1.06l3 3a.75.75 0 0 0 1.06 0l3-3a.75.75 0 1 0-1.06-1.06L14 13.44V4.75a.75.75 0 0 0-1.5 0v8.69z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 12 12" id="clear"><circle cx="6" cy="6" r="6" fill="currentColor"></circle><path fill="#000" d="M6 4.822 4.232 3.055 3.054 4.233 4.82 6.001 3.054 7.769l1.178 1.178L6 7.18l1.768 1.768L8.946 7.77 7.18 6l1.767-1.768-1.178-1.178z"></path></symbol><clipPath id="calc-add_a"><path fill="#fff" d="M0 0h16v16H0z"></path></clipPath><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="calc-add"><g stroke="#22FD73" stroke-linejoin="round" stroke-width="1.2" clip-path="url(#calc-add_a)"><path d="M8 14.67A6.667 6.667 0 1 0 8 1.335a6.667 6.667 0 0 0 0 13.333Z"></path><path stroke-linecap="round" d="M8 5.336v5.333M5.334 8h5.333"></path></g><defs></defs></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20" id="calc-delete"><path stroke="#F9F9F9" stroke-linejoin="round" stroke-width="1.5" d="m7.047 6.062.394-2.296h5.118l.394 2.296"></path><path stroke="#F9F9F9" stroke-linecap="round" stroke-width="1.5" d="M4.095 6.063h11.81"></path><path stroke="#F9F9F9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m14.265 6.063-.656 10.17H6.39l-.656-10.17z" clip-rule="evenodd"></path><path stroke="#F9F9F9" stroke-linecap="round" stroke-width="1.5" d="M8.36 13.61h3.28"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="calc-import"><path stroke="#22FD73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.333" d="M14 8.75V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h4.25"></path><path stroke="#22FD73" stroke-linecap="round" stroke-width="1.333" d="M14 11.332H8"></path><path stroke="#22FD73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.333" d="m10 13.332-2-2 2-2"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="calc"><path stroke="gray" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m4 9.334 2.333 2.333M6.333 9.334 4 11.667M9.334 11.667H12M9.334 9.667H12"></path><rect width="12.5" height="12.5" x="1.75" y="1.75" stroke="gray" stroke-width="1.5" rx="2.667"></rect><rect width="8.099" height="2.962" x="3.9" y="3.96" stroke="gray" stroke-width="1.5" rx="1.333"></rect></symbol><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" id="add"><path fill="currentColor" d="M9 7V1H7.5v6H1v1.5h6.5V15H9V8.5h6V7z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 18" id="minus"><path fill="currentColor" d="M2.25 7.875v2.25h13.5v-2.25z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="checked"><path stroke="#F9F9F9" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m3.333 8.001 3.334 3.334 6.666-6.667"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="search-icon"><path stroke="#929292" stroke-linecap="round" stroke-width="1.5" d="M15.122 15.121A5.8 5.8 0 1 0 6.92 6.918a5.8 5.8 0 0 0 8.203 8.203Zm0 0 2.96 2.902"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="transfer2"><path stroke="#22FD73" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.03 6.424h7.941l-2.7-2.7M11.971 9.575H4.03l2.7 2.7"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 60 74" id="position-single"><rect width="52" height="10" x="4" y="9" fill="#404040" rx="2"></rect><rect width="52" height="10" x="4" y="41" fill="#27B368" rx="2"></rect><rect width="52" height="10" x="4" y="55" fill="#DA4949" rx="2"></rect><rect width="52" height="5" x="4" y="32" fill="#404040" rx="2"></rect><rect width="14" height="5" x="4" y="23" fill="#404040" rx="2"></rect><rect width="14" height="5" x="23" y="23" fill="#404040" rx="2"></rect><rect width="14" height="5" x="42" y="23" fill="#404040" rx="2"></rect></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 60 74" id="positions-bidirectional"><path fill="#27B368" d="M4 11a2 2 0 0 1 2-2h21.312a2 2 0 0 1 1.916 2.575l-1.8 6A2 2 0 0 1 25.512 19H6a2 2 0 0 1-2-2z"></path><path fill="#404040" d="M32.572 10.425A2 2 0 0 1 34.488 9H54a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H32.688a2 2 0 0 1-1.916-2.575z"></path><rect width="52" height="10" x="4" y="41" fill="#27B368" rx="2"></rect><rect width="52" height="10" x="4" y="55" fill="#DA4949" rx="2"></rect><rect width="52" height="5" x="4" y="32" fill="#404040" rx="2"></rect><rect width="14" height="5" x="4" y="23" fill="#404040" rx="2"></rect><rect width="14" height="5" x="23" y="23" fill="#404040" rx="2"></rect><rect width="14" height="5" x="42" y="23" fill="#404040" rx="2"></rect></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14" id="checked-dark"><path stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.667 3.5 5.25 9.917 2.333 7"></path></symbol><clipPath id="info-tips-full_a"><path fill="currentColor" d="M0 0h16v16H0z"></path></clipPath><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="info-tips-full"><g clip-path="url(#info-tips-full_a)"><path fill="#FF9142" fill-rule="evenodd" d="M8 15.2A7.2 7.2 0 1 0 8 .8a7.2 7.2 0 0 0 0 14.4m.72-3.6a.72.72 0 1 1-1.44 0 .72.72 0 0 1 1.44 0m0-2.16a.72.72 0 0 1-1.44 0V4.4a.72.72 0 0 1 1.44 0z" clip-rule="evenodd"></path></g><defs></defs></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="arrow-up"><path fill="currentColor" d="M8 14a.75.75 0 0 1-.75-.75V4.463L4.309 7.75a.75.75 0 0 1-1.118-1L7.441 2A.75.75 0 0 1 8.56 2l4.25 4.75a.75.75 0 1 1-1.118 1L8.75 4.463v8.787A.75.75 0 0 1 8 14"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="oracle-icon"><path fill="currentColor" d="M4 10h9a.5.5 0 0 0 .407-.79L11.114 6l2.293-3.21A.5.5 0 0 0 13 2H3.5a.5.5 0 0 0-.5.5v11a.5.5 0 0 0 1 0z"></path></symbol><clipPath id="nullIcon_a"><path fill="#fff" d="M0 0h64v64H0z"></path></clipPath><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 64 64" id="nullIcon"><g clip-path="url(#nullIcon_a)"><path fill="#101010" fill-rule="evenodd" d="M19.874 25.349C8.404 29.707.834 35.099 1.82 38.779c1.264 4.716 16.092 4.84 33.12.278s29.806-12.084 28.542-16.8c-.986-3.679-10.226-4.563-22.327-2.608q.58.596 1.082 1.269c3.472-.027 5.822.628 6.178 1.957.684 2.55-6.228 6.62-15.438 9.087-9.21 2.468-17.23 2.4-17.914-.15-.362-1.35 1.405-3.126 4.513-4.864q.098-.813.298-1.6" clip-rule="evenodd"></path><path fill="gray" d="m19.874 25.349.485.123.237-.933-.9.342zm21.281-5.7-.08-.494-.949.154.671.689zm1.082 1.269-.401.298.151.204.254-.002zm-22.66 6.03.243.437.223-.125.03-.252zm.297-1.6-.177-.467C13.938 27.07 9.133 29.526 5.88 31.915c-1.624 1.193-2.885 2.387-3.68 3.542-.792 1.153-1.162 2.333-.863 3.452l.483-.13.483-.129c-.193-.722.013-1.596.721-2.626.706-1.027 1.87-2.144 3.448-3.303 3.154-2.316 7.869-4.735 13.58-6.905zM1.82 38.78l-.483.13c.384 1.431 1.76 2.401 3.64 3.02 1.904.626 4.466.943 7.487.969 6.05.05 14.06-1.069 22.605-3.358l-.13-.483-.13-.483c-8.482 2.273-16.4 3.373-22.337 3.324-2.972-.025-5.418-.338-7.182-.92-1.788-.587-2.738-1.401-2.987-2.328zm33.12.278.129.483c8.544-2.29 16.04-5.326 21.255-8.394 2.603-1.533 4.664-3.089 5.999-4.583 1.318-1.476 2.026-3.004 1.642-4.435l-.483.13-.483.129c.249.926-.168 2.106-1.422 3.51-1.238 1.385-3.2 2.88-5.76 4.387-5.117 3.011-12.524 6.017-21.007 8.29zm28.542-16.8.483-.13c-.3-1.117-1.21-1.954-2.47-2.556-1.265-.603-2.952-1.006-4.953-1.228-4.007-.443-9.391-.17-15.467.812l.08.494.08.493c6.025-.973 11.312-1.235 15.197-.805 1.944.215 3.508.6 4.632 1.137 1.127.538 1.742 1.191 1.935 1.913zm-21.245-1.339.401-.298a13 13 0 0 0-1.124-1.32l-.359.349-.358.349q.558.57 1.039 1.218zm6.178 1.957.483-.13c-.248-.926-1.15-1.497-2.257-1.835-1.135-.348-2.647-.506-4.408-.492l.004.5.004.5c1.712-.013 3.11.143 4.107.448 1.026.314 1.477.736 1.584 1.139zm-15.438 9.087.13.483c4.635-1.242 8.71-2.891 11.553-4.564 1.418-.835 2.555-1.69 3.3-2.524.727-.815 1.177-1.721.938-2.611l-.483.13-.483.128c.104.386-.055.944-.718 1.687-.647.724-1.686 1.518-3.062 2.328-2.745 1.615-6.73 3.234-11.305 4.46zm-17.914-.15-.483.13c.238.89 1.08 1.45 2.119 1.791 1.061.35 2.473.522 4.12.536 3.297.028 7.651-.582 12.287-1.824l-.13-.483-.129-.483c-4.574 1.226-8.835 1.817-12.02 1.79-1.597-.014-2.893-.182-3.816-.486-.945-.31-1.362-.715-1.465-1.1zm4.513-4.864-.244-.436c-1.575.88-2.843 1.788-3.677 2.67-.812.859-1.327 1.819-1.075 2.76l.483-.13.483-.13c-.11-.409.078-1.012.835-1.813.736-.778 1.906-1.627 3.44-2.484zm.298-1.6-.484-.123q-.209.818-.31 1.664l.496.06.497.059q.094-.78.286-1.536z"></path><path fill="#101010" fill-rule="evenodd" d="M44.673 27.29a12.7 12.7 0 0 0-2.436-6.372 12.613 12.613 0 0 0-13.396-4.66 12.61 12.61 0 0 0-8.967 9.091 12.582 12.582 0 0 0 .047 6.361q.29 1.078.745 2.057c3.259.049 7.631-.55 12.31-1.805 4.755-1.273 8.896-2.974 11.697-4.671m-3.464 9.895a114 114 0 0 1-6.27 1.872 114 114 0 0 1-6.341 1.509c2.138.62 4.467.684 6.775.066a12.56 12.56 0 0 0 5.836-3.447" clip-rule="evenodd"></path><path fill="gray" d="m44.673 27.29.26.428.267-.162-.029-.312zm-2.436-6.372.402-.298-.15-.202h-.253zm0 0-.4.299.15.202h.251zm-1.081-1.269-.081-.493-.947.155.67.687zm0 0 .08.494.947-.155-.669-.688zm-21.282 5.7-.485-.123-.238.939.903-.35zm0 0 .485.123.238-.939-.903.35zm-.298 1.6.25.433.217-.125.03-.249zm0 0-.249-.434-.218.125-.03.25zm1.09 6.818-.454.21.132.286.314.004zm20.543 3.418.36.346-.517-.82zm-12.611 3.38-.101-.489-.038.97zM44.294 25.18l-.483.13q.271 1.015.364 2.028l.498-.046.498-.047a13 13 0 0 0-.394-2.194zm-2.056-4.26-.402.298a12.1 12.1 0 0 1 1.975 4.092l.483-.13.483-.129a13.1 13.1 0 0 0-2.138-4.43zm0 0v.5zl-.002-.5zm-1.082-1.27-.359.349q.558.572 1.04 1.219l.4-.299.402-.298a13 13 0 0 0-1.125-1.32zm0 0-.081-.493zl.081.494zm-12.314-3.391.13.483a12.11 12.11 0 0 1 11.825 3.257l.359-.349.358-.349a13.11 13.11 0 0 0-12.802-3.525zm-8.968 9.091.485.123a12.11 12.11 0 0 1 8.612-8.731l-.13-.483-.129-.483a13.11 13.11 0 0 0-9.323 9.45zm0 0-.18-.466zl.18.466zm-.298 1.6.497.06q.094-.781.285-1.537l-.484-.123-.485-.123q-.208.817-.31 1.663zm0 0 .25.433zl-.249-.434zm.344 4.761.483-.13a12.1 12.1 0 0 1-.33-4.572l-.497-.06-.496-.059a13.1 13.1 0 0 0 .357 4.95zm.746 2.057.453-.21a12 12 0 0 1-.716-1.976l-.483.13-.483.129q.301 1.12.775 2.138zm12.31-1.805-.129-.483c-4.648 1.246-8.973 1.836-12.174 1.788l-.007.5-.008.5c3.318.05 7.738-.56 12.448-1.822zm11.697-4.671-.259-.428c-2.75 1.666-6.844 3.351-11.567 4.616l.13.483.129.483c4.785-1.282 8.974-2.998 11.826-4.727zM34.94 39.057l.13.483c2.174-.582 4.28-1.213 6.297-1.88l-.157-.475-.157-.475a113 113 0 0 1-6.242 1.864zm-6.341 1.509.102.49c2.072-.43 4.203-.935 6.369-1.516l-.13-.483-.13-.483a113 113 0 0 1-6.312 1.502zm6.775.066-.13-.483a12.06 12.06 0 0 1-6.506-.063l-.139.48-.14.48c2.224.646 4.646.711 7.044.069zm5.836-3.447-.361-.346a12.06 12.06 0 0 1-5.605 3.31l.13.483.13.483a13.06 13.06 0 0 0 6.067-3.584z"></path><ellipse cx="32.25" cy="53.324" fill="#181818" rx="12.75" ry="2.25"></ellipse><path fill="gray" d="m3.456 14.18 2.218 1.458-2.504 1.18zM14.348 16.817l1.364 1.07-1.695.633zM8.347 22.317l1.365 1.07-1.695.633zM49.848 14.817l1.364 1.07-1.695.633zM14.848 43.317l1.364 1.07-1.695.633zM58.848 35.317l1.364 1.07-1.695.633z"></path></g><defs></defs></symbol><clipPath id="cancel-dialog_a"><path fill="#fff" d="M0 0h40v40H0z"></path></clipPath><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 40 40" id="cancel-dialog"><g clip-path="url(#cancel-dialog_a)"><path fill="#FF8F34" stroke="#FF8F34" stroke-linejoin="round" stroke-opacity=".3" stroke-width="6.667" d="M20 36.665c9.205 0 16.667-7.462 16.667-16.666S29.205 3.332 20 3.332 3.333 10.794 3.333 19.999c0 9.204 7.462 16.666 16.667 16.666Z"></path><path stroke="#fff" stroke-linecap="round" stroke-width="3.333" d="M20 10.18v11.666"></path><circle cx="20" cy="28.155" r="1.667" fill="#fff"></circle></g><defs></defs></symbol><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" id="tips-full"><path fill="currentColor" fill-rule="evenodd" d="M2.098 6a4.125 4.125 0 1 1 8.25 0 4.125 4.125 0 0 1-8.25 0m4.125-4.875a4.875 4.875 0 1 0 0 9.75 4.875 4.875 0 0 0 0-9.75m.853 3.479a.47.47 0 0 1-.352.146.49.49 0 0 1-.354-.146.47.47 0 0 1-.147-.353q0-.204.147-.352a.49.49 0 0 1 .354-.149.48.48 0 0 1 .352.15.48.48 0 0 1 .147.351c0 .14-.054.27-.147.353m.175 3.298a20 20 0 0 1-.49.164q-.184.06-.427.059-.373 0-.578-.162a.5.5 0 0 1-.208-.414q0-.097.016-.197.02-.116.049-.23l.257-.812a.5.5 0 0 0 .016-.125q0-.048.01-.096a.8.8 0 0 0 .023-.232c.001-.082.002-.139-.038-.172-.04-.034-.107-.033-.202-.03h-.073a1 1 0 0 0-.204.026.4.4 0 0 1-.097.012q-.045-.002-.082.012l.069-.253q.25-.093.481-.155.213-.063.435-.064.372-.001.571.157c.134.108.282.247.282.415q0 .048-.012.166l-.002.021a1 1 0 0 1-.052.243l-.337.809a2.3 2.3 0 0 0-.081.411q.001.161.08.22.083.059.28.059.093 0 .211-.03.12-.028.17-.051z" clip-rule="evenodd"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 13 12" id="share"><path fill="currentColor" d="M9.377 7.5a1.87 1.87 0 0 0-1.342.567l-2.16-1.39c.17-.435.17-.919 0-1.355l2.16-1.389a1.875 1.875 0 1 0-.406-.63L5.47 4.692a1.875 1.875 0 1 0 0 2.616l2.16 1.39A1.875 1.875 0 1 0 9.377 7.5m0-6a1.125 1.125 0 1 1 0 2.25 1.125 1.125 0 0 1 0-2.25m-5.25 5.625a1.125 1.125 0 1 1 0-2.25 1.125 1.125 0 0 1 0 2.25m5.25 3.375a1.124 1.124 0 1 1 0-2.249 1.124 1.124 0 0 1 0 2.249"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 2 34" id="long-bar"><path fill="#27B368" d="M0 0h2v34H0z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 2 34" id="short-bar"><path fill="#DA4949" d="M0 0h2v34H0z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="tpsl-details"><rect width="11.333" height="12.417" x="2.333" y="1.792" stroke="#F9F9F9" stroke-width="1.333" rx="2.667"></rect><path stroke="#F9F9F9" stroke-linecap="round" stroke-width="1.333" d="M5.625 6.208H10M5.625 9.583h2.542"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 25" id="arrowDown"><path stroke="#F9F9F9" stroke-linecap="round" stroke-linejoin="round" d="M17.16 11.203 12 16.363l-5.16-5.16"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 22" id="delete"><path fill="currentColor" fill-rule="evenodd" d="M0 5a1 1 0 0 1 1-1h18a1 1 0 1 1 0 2H1a1 1 0 0 1-1-1" clip-rule="evenodd"></path><path fill="currentColor" fill-rule="evenodd" d="M8 2a1 1 0 0 0-1 1v1h6V3a1 1 0 0 0-1-1zm7 2V3a3 3 0 0 0-3-3H8a3 3 0 0 0-3 3v1H3a1 1 0 0 0-1 1v14a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V5a1 1 0 0 0-1-1zM4 6v13a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V6z" clip-rule="evenodd"></path><path fill="currentColor" fill-rule="evenodd" d="M12 9a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1M8 9a1 1 0 0 1 1 1v6a1 1 0 1 1-2 0v-6a1 1 0 0 1 1-1" clip-rule="evenodd"></path></symbol><clipPath id="circle-check-active_a"><path fill="#fff" d="M0 0h16v16H0z"></path></clipPath><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 16 16" id="circle-check-active"><g stroke-linejoin="round" stroke-width="1.333" clip-path="url(#circle-check-active_a)"><path fill="#22FD73" stroke="#22FD73" d="M8 14.667c1.84 0 3.508-.747 4.714-1.953A6.65 6.65 0 0 0 14.667 8c0-1.841-.747-3.508-1.953-4.714A6.65 6.65 0 0 0 8 1.333c-1.841 0-3.508.746-4.714 1.953A6.65 6.65 0 0 0 1.333 8c0 1.84.746 3.508 1.953 4.714A6.65 6.65 0 0 0 8 14.667Z"></path><path stroke="#121212" stroke-linecap="round" d="m5.333 8 2 2 4-4"></path></g><defs></defs></symbol><symbol xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" id="favorite"><g clip-path="url(#clip0_13676_7869)"><path d="M5.541 1.498a.5.5 0 0 1 .918 0l1.05 2.429a.5.5 0 0 0 .412.3l2.633.247a.5.5 0 0 1 .284.873L8.853 7.095a.5.5 0 0 0-.158.485l.579 2.581a.5.5 0 0 1-.743.54L6.255 9.353a.5.5 0 0 0-.51 0L3.47 10.701a.5.5 0 0 1-.743-.54l.579-2.581a.5.5 0 0 0-.158-.485L1.162 5.347a.5.5 0 0 1 .284-.873l2.633-.248a.5.5 0 0 0 .413-.3z"></path></g></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 8" id="sort-asc"><path fill="#00CE5F" d="M2.804.17a.3.3 0 0 1 .392 0L4.99 1.723a.3.3 0 0 1-.197.527H1.207a.3.3 0 0 1-.197-.527z"></path><path fill="#404040" d="M3.196 7.83a.3.3 0 0 1-.392 0L1.01 6.277a.3.3 0 0 1 .197-.527h3.586a.3.3 0 0 1 .197.527z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 8" id="sort-unknown"><path fill="#404040" d="M2.804.17a.3.3 0 0 1 .392 0L4.99 1.723a.3.3 0 0 1-.197.527H1.207a.3.3 0 0 1-.197-.527zM3.196 7.83a.3.3 0 0 1-.392 0L1.01 6.277a.3.3 0 0 1 .197-.527h3.586a.3.3 0 0 1 .197.527z"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" id="trade-search"><path stroke="#929292" stroke-linecap="round" stroke-width="1.5" d="M15.122 15.122A5.8 5.8 0 1 0 6.92 6.92a5.8 5.8 0 0 0 8.203 8.203Zm0 0 2.96 2.902"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 7 12" id="arrow-left"><path stroke="#F9F9F9" stroke-linecap="round" stroke-width="1.5" d="M5.5 1.07 1.63 4.94a1.5 1.5 0 0 0 0 2.121l3.87 3.87"></path></symbol><symbol xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 7 12" id="arrow-right"><path stroke="#F9F9F9" stroke-linecap="round" stroke-width="1.5" d="m1.5 1.07 3.87 3.87a1.5 1.5 0 0 1 0 2.121l-3.87 3.87"></path></symbol></svg>
+    <div id="root" data-theme="dark" class="dark"><img src="logo.svg" style="display: none;"><div class="flex-1 flex flex-col"><div class="h-[58px] flex px-4 items-center text-sm bg-background sticky top-[0] z-[14]"><div class="flex items-center h-full"><a href="https://www.edgex.exchange/en?lang=en" class="inline-flex items-center h-full mr-2 outline-none"><svg viewBox="0 0 102 26" class="h-7"><use xlink:href="#logo"></use></svg></a><a class="border-b-2 border-transparent w-auto h-full flex items-center justify-center px-3 text-appwhite text-sm" href="https://pro.edgex.exchange/trade"><span class="whitespace-nowrap text-sm">Trade</span></a><a class="w-auto h-full flex items-center justify-center px-3 text-sm border-b-2 border-appwhite text-appwhite" href="" aria-current="page"><span class="whitespace-nowrap text-sm">Portfolio</span></a><a class="border-b-2 border-transparent w-auto h-full flex items-center justify-center px-3 text-appwhite text-sm" href="https://pro.edgex.exchange/vault"><svg viewBox="0 0 17 16" class="w-3.5 h-3.5 mr-1 transition-all origin-center"><use xlink:href="#ic-vaults"></use></svg><span class="whitespace-nowrap text-sm">eStrategy</span></a><a class="border-b-2 border-transparent w-auto h-full flex items-center justify-center px-3 text-appwhite text-sm" href="https://pro.edgex.exchange/rewards"><span class="whitespace-nowrap text-sm">Earn</span></a><a class="border-b-2 border-transparent w-auto h-full flex items-center justify-center px-3 text-appwhite text-sm" href="https://pro.edgex.exchange/points"><svg viewBox="0 0 15 16" class="w-3.5 h-3.5 mr-1 transition-all origin-center"><use xlink:href="#ic-points"></use></svg><span class="whitespace-nowrap text-sm">Points</span></a><div class="h-full"><details class="header-dropdown dropdown [&amp;&gt;summary&gt;.caret]:open:rotate-180 [&amp;&gt;summary&gt;.caret]:open:fill-current [&amp;_.caret]:open:fill-primary [&amp;&gt;ul:empty]:open:hidden [&amp;&gt;summary]:open:bg-bg-primary h-full box-border text-base"><summary tabindex="0" role="button" class="header-dropdown-title gap-0.5 m-0 btn bg-transparent h-full box-border text-foreground font-medium hover:bg-bg-primary [&amp;&gt;.caret]:hover:fill-primary rounded-none border-none px-3 text-sm"><div class="flex items-center gap-0.5 h-full"><span class="whitespace-nowrap text-sm capitalize font-normal">More</span><svg viewBox="0 0 12 12" class="caret h-2.5 fill-foreground transition-all origin-center"><use xlink:href="#caret"></use></svg></div></summary><ul tabindex="0" class="header-dropdown-content py-6 px-3 menu dropdown-content bg-[#181818] z-[10] box-border rounded-b-2xl border border-[#242424] shadow-xl grid grid-cols-2 gap-4 w-[376px] h-auto relative justify-items-center before:content-[''] before:absolute before:left-1/2 before:top-6 before:bottom-6 before:w-px before:bg-[#242424] before:-translate-x-1/2"><a class="border-b-2 border-transparent h-full text-appwhite text-sm flex w-[158px] px-2 py-1 no-underline box-border justify-start items-start hover:rounded-lg hover:bg-[#242424]" href="https://pro.edgex.exchange/event"><div class="flex flex-col gap-1 mt-2 ml-1"><div class="flex items-center gap-2"><svg viewBox="0 0 16 16" class="w-4 h-4"><use xlink:href="#activity-icon"></use></svg><span class="text-sm leading-4 font-normal">Rewards Hub</span></div><p class="text-xs leading-4 font-normal ml-6 text-[#808080] h-auto">Claim generous rewards</p></div></a><a class="border-b-2 border-transparent h-full text-appwhite text-sm flex w-[158px] px-2 py-1 no-underline box-border justify-start items-start hover:rounded-lg hover:bg-[#242424]" href="https://docs.google.com/forms/d/e/1FAIpQLSf7Qe-6qHHwO_2NtFywuKbMQZqhdlc0i0l53FElppj9GKblUQ/viewform"><div class="flex flex-col gap-1 mt-2 ml-1"><div class="flex items-center gap-2"><svg viewBox="0 0 16 16" class="w-4 h-4"><use xlink:href="#feedback-icon"></use></svg><span class="text-sm leading-4 font-normal">Feedback</span></div><p class="text-xs leading-4 font-normal ml-6 text-[#808080] h-auto">Share your ideas and suggestions</p></div></a><a class="border-b-2 border-transparent h-full text-appwhite text-sm flex w-[158px] px-2 py-1 no-underline box-border justify-start items-start hover:rounded-lg hover:bg-[#242424]" href="https://pro.edgex.exchange/vip"><div class="flex flex-col gap-1 mt-2 ml-1"><div class="flex items-center gap-2"><svg viewBox="0 0 16 16" class="w-4 h-4"><use xlink:href="#vip-icon"></use></svg><span class="text-sm leading-4 font-normal">VIP</span></div><p class="text-xs leading-4 font-normal ml-6 text-[#808080] h-auto">Enjoy lower trading fees</p></div></a><a class="border-b-2 border-transparent h-full text-appwhite text-sm flex w-[158px] px-2 py-1 no-underline box-border justify-start items-start hover:rounded-lg hover:bg-[#242424]" href="https://docs.google.com/forms/d/e/1FAIpQLSeQGa7b_Bynht0qwAaDSQAcaK4cLHQtgF7NhBhgvWZqGY3LZg/viewform"><div class="flex flex-col gap-1 mt-2 ml-1"><div class="flex items-center gap-2"><svg viewBox="0 0 16 16" class="w-4 h-4"><use xlink:href="#api-icon"></use></svg><span class="text-sm leading-4 font-normal">API</span></div><p class="text-xs leading-4 font-normal ml-6 text-[#808080] h-auto">Apply for access to the API</p></div></a><a class="border-b-2 border-transparent h-full text-appwhite text-sm flex w-[158px] px-2 py-1 no-underline box-border justify-start items-start hover:rounded-lg hover:bg-[#242424]" href="https://pro.edgex.exchange/epicser"><div class="flex flex-col gap-1 mt-2 ml-1"><div class="flex items-center gap-2"><svg viewBox="0 0 16 16" class="w-4 h-4"><use xlink:href="#epicser-icon"></use></svg><span class="text-sm leading-4 font-normal">EpicSer</span></div><p class="text-xs leading-4 font-normal ml-6 text-[#808080] h-auto">Discover edgeX NFT</p></div></a><a class="border-b-2 border-transparent h-full text-appwhite text-sm flex w-[158px] px-2 py-1 no-underline box-border justify-start items-start hover:rounded-lg hover:bg-[#242424]" href="https://edgex-1.gitbook.io/edgeX-documentation"><div class="flex flex-col gap-1 mt-2 ml-1"><div class="flex items-center gap-2"><svg viewBox="0 0 16 16" class="w-4 h-4"><use xlink:href="#documentation-icon"></use></svg><span class="text-sm leading-4 font-normal">Documentation</span></div><p class="text-xs leading-4 font-normal ml-6 text-[#808080] h-auto">Explore product features</p></div></a><a class="border-b-2 border-transparent h-full text-appwhite text-sm flex w-[158px] px-2 py-1 no-underline box-border justify-start items-start hover:rounded-lg hover:bg-[#242424]" href="https://www.edgex.exchange/en/blog"><div class="flex flex-col gap-1 mt-2 ml-1"><div class="flex items-center gap-2"><svg viewBox="0 0 16 16" class="w-4 h-4"><use xlink:href="#blog-icon"></use></svg><span class="text-sm leading-4 font-normal">Blog</span></div><p class="text-xs leading-4 font-normal ml-6 text-[#808080] h-auto">Stay updated with the latest news</p></div></a><a class="border-b-2 border-transparent h-full text-appwhite text-sm flex w-[158px] px-2 py-1 no-underline box-border justify-start items-start hover:rounded-lg hover:bg-[#242424]" href="https://discord.com/invite/edgeX"><div class="flex flex-col gap-1 mt-2 ml-1"><div class="flex items-center gap-2"><svg viewBox="0 0 16 16" class="w-4 h-4"><use xlink:href="#discord-icon"></use></svg><span class="text-sm leading-4 font-normal">Discord</span></div><p class="text-xs leading-4 font-normal ml-6 text-[#808080] h-auto">Join the Discord community</p></div></a></ul></details></div></div><div class="ml-auto h-full flex items-center"><a href="https://www.edgex.exchange/en?lang=en" class="ltPc:flex pc:hidden px-2.5 hover:bg-bg-primary h-full flex items-center" target="_blank" rel="noopener noreferrer"><span class="whitespace-nowrap text-sm text-left w-full"><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 stroke-foreground-secondary" viewBox="0 0 24 24" fill="none"><path d="M14.8662 3.49939H15.5877C17.5709 3.49939 19.1787 5.10716 19.1787 7.09045V18.3156C19.1787 20.2989 17.5709 21.9066 15.5877 21.9066H8.41211C6.42882 21.9066 4.82104 20.2989 4.82104 18.3156V7.09045C4.82104 5.10716 6.42882 3.49939 8.4121 3.49939H9.23881M9.76436 19.0747H14.235M15.1615 12.8626L11.9997 16.0245M11.9997 16.0245L8.83781 12.8626M11.9997 16.0245V6.76826" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a><a href="https://www.edgex.exchange/en/download?lang=en" class="pc:flex ltPc:hidden  px-2.5 hover:bg-bg-primary h-full flex items-center" target="_blank" rel="noopener noreferrer"><span class="whitespace-nowrap text-sm text-left w-full"><svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 stroke-foreground-secondary" viewBox="0 0 24 24" fill="none"><path d="M14.8662 3.49939H15.5877C17.5709 3.49939 19.1787 5.10716 19.1787 7.09045V18.3156C19.1787 20.2989 17.5709 21.9066 15.5877 21.9066H8.41211C6.42882 21.9066 4.82104 20.2989 4.82104 18.3156V7.09045C4.82104 5.10716 6.42882 3.49939 8.4121 3.49939H9.23881M9.76436 19.0747H14.235M15.1615 12.8626L11.9997 16.0245M11.9997 16.0245L8.83781 12.8626M11.9997 16.0245V6.76826" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a><details class="header-dropdown dropdown [&amp;&gt;summary&gt;.caret]:open:rotate-180 [&amp;&gt;summary&gt;.caret]:open:fill-current [&amp;_.caret]:open:fill-primary [&amp;&gt;ul:empty]:open:hidden [&amp;&gt;summary]:open:bg-bg-primary h-full box-border text-base"><summary tabindex="0" role="button" class="header-dropdown-title gap-0.5 m-0 btn bg-transparent h-full box-border text-foreground font-medium hover:bg-bg-primary [&amp;&gt;.caret]:hover:fill-primary rounded-none text-base border-none px-2.5"><svg viewBox="0 0 24 24" class="h-6 fill-current transition-all origin-center"><use xlink:href="#language"></use></svg></summary><ul tabindex="0" class="header-dropdown-content p-1.5 menu dropdown-content bg-bg-primary z-[10] min-w-full box-border [&amp;&gt;a]:rounded-[3px] [&amp;&gt;a]:px-2 [&amp;&gt;a]:min-h-9 [&amp;&gt;a]:flex [&amp;&gt;a]:items-center [&amp;&gt;a]:gap-2 [&amp;&gt;a]:text-foreground [&amp;&gt;a]:whitespace-nowrap [&amp;&gt;a]:cursor-pointer hover:[&amp;&gt;a]:fill-primary hover:[&amp;&gt;a]:bg-[#272A29] rounded-b-[6px] text-base [&amp;&gt;a+a]:mt-0.5"><a>English</a><a>简体中文</a><a>繁體中文</a><a>日本語</a><a>Русский</a></ul></details><div class="h-full items-center justify-center cursor-pointer px-2.5 hover:bg-bg-primary hidden" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="radix-:rc:" data-state="closed"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M21 7.16601C20.8235 7.25744 20.6178 7.27502 20.4283 7.2149C20.2388 7.15478 20.0809 7.02187 19.9894 6.84539C19.2735 5.43116 18.1899 4.23586 16.8525 3.38508C16.7692 3.33251 16.697 3.26403 16.6401 3.18357C16.5832 3.10311 16.5427 3.01223 16.521 2.91612C16.4992 2.82001 16.4966 2.72055 16.5133 2.62343C16.5299 2.52631 16.5656 2.43342 16.6181 2.35008C16.6707 2.26673 16.7392 2.19455 16.8196 2.13766C16.9001 2.08078 16.991 2.0403 17.0871 2.01853C17.1832 1.99677 17.2827 1.99415 17.3798 2.01082C17.4769 2.02749 17.5698 2.06313 17.6531 2.1157C19.2118 3.1137 20.4775 4.50779 21.3206 6.15539C21.4121 6.33194 21.4296 6.53756 21.3695 6.72707C21.3094 6.91658 21.1765 7.07446 21 7.16601ZM3.34783 7.25039C3.48523 7.25033 3.61998 7.21253 3.73736 7.14111C3.85474 7.06969 3.95025 6.96739 4.01346 6.84539C4.72933 5.43116 5.81291 4.23586 7.15033 3.38508C7.31866 3.27891 7.43792 3.11022 7.48187 2.91612C7.52583 2.72202 7.49087 2.51841 7.38471 2.35008C7.27854 2.18175 7.10985 2.06249 6.91575 2.01853C6.72165 1.97458 6.51804 2.00953 6.34971 2.1157C4.79102 3.1137 3.52537 4.50779 2.68221 6.15539C2.62299 6.26969 2.59419 6.3973 2.59858 6.52596C2.60297 6.65461 2.6404 6.77997 2.70726 6.88997C2.77413 6.99996 2.86818 7.0909 2.98037 7.15402C3.09256 7.21715 3.2191 7.25033 3.34783 7.25039ZM20.7947 16.9948C20.9276 17.2226 20.998 17.4815 20.9989 17.7452C20.9998 18.009 20.9312 18.2683 20.7999 18.4971C20.6686 18.7259 20.4793 18.9159 20.251 19.0482C20.0228 19.1805 19.7638 19.2502 19.5 19.2504H15.675C15.5029 20.0981 15.043 20.8602 14.3732 21.4077C13.7035 21.9551 12.865 22.2541 12 22.2541C11.135 22.2541 10.2966 21.9551 9.62682 21.4077C8.95707 20.8602 8.49715 20.0981 8.32502 19.2504H4.50002C4.23641 19.2499 3.9776 19.1799 3.74965 19.0475C3.5217 18.9151 3.33266 18.725 3.20158 18.4963C3.0705 18.2676 3.002 18.0084 3.00299 17.7448C3.00398 17.4812 3.07441 17.2225 3.20721 16.9948C4.05189 15.537 4.50002 13.4641 4.50002 11.0004C4.50002 9.01126 5.29019 7.10361 6.69672 5.69709C8.10324 4.29056 10.0109 3.50039 12 3.50039C13.9891 3.50039 15.8968 4.29056 17.3033 5.69709C18.7098 7.10361 19.5 9.01126 19.5 11.0004C19.5 13.4632 19.9481 15.536 20.7947 16.9948ZM14.1206 19.2504H9.87939C10.0348 19.6886 10.3221 20.0679 10.7018 20.3361C11.0816 20.6044 11.5351 20.7484 12 20.7484C12.465 20.7484 12.9185 20.6044 13.2982 20.3361C13.6779 20.0679 13.9653 19.6886 14.1206 19.2504ZM19.5 17.7504C18.5025 16.0376 18 13.767 18 11.0004C18 9.40909 17.3679 7.88297 16.2427 6.75775C15.1174 5.63253 13.5913 5.00039 12 5.00039C10.4087 5.00039 8.8826 5.63253 7.75738 6.75775C6.63216 7.88297 6.00002 9.40909 6.00002 11.0004C6.00002 13.7679 5.49564 16.0385 4.50002 17.7504H19.5Z" fill="currentColor"></path></svg></div><button class="btn btn-primary btn-sm px-3 ml-3"><div class="text-sm">Connect Wallet</div></button></div></div><div class="min-h-[calc(100vh-98px)] flex flex-col bg-fill-page-primary"><div class="flex-1 flex flex-col h-full border-t border-b border-[--line-gray]"><div class="flex-1 flex"><div class="module min-h-[calc(100vh-6rem)] w-[180px] shrink-0 border-r border-line-divider-tertiary"><a class="h-14 px-12 py-2 border-l-2 flex justify-start items-center text-text-primary font-medium border-l-transparent" href="https://pro.edgex.exchange/dashboard/profile">Overview</a><a class="h-14 px-12 py-2 border-l-2 flex justify-start items-center text-text-primary font-medium border-l-transparent" href="https://pro.edgex.exchange/dashboard/orders">Orders</a><a class="h-14 px-12 py-2 border-l-2 flex justify-start items-center text-text-primary font-medium border-l-transparent" href="https://pro.edgex.exchange/dashboard/funds">Funds</a><a class="h-14 px-12 py-2 border-l-2 flex justify-start items-center text-text-primary font-medium border-l-transparent" href="https://pro.edgex.exchange/dashboard/transfers">Transfers</a></div><div class="flex-grow overflow-auto no-scrollbar"><div class="mx-auto min-w-[968px] max-w-[1688px] module relative"><div class="h-full flex flex-col gap-3 items-center justify-center max-w-[280px] mx-auto"><svg viewBox="0 0 56 56" class="size-14 text-foreground "><use xlink:href="#wallet-guide"></use></svg><div class="text-center text-foreground">Connect your Ethereum wallet to deposit funds &amp; start trading.</div><button class="btn btn-primary mt-2"><div class="text-sm">Connect Wallet</div></button></div></div></div></div></div></div></div><div class="module footer sticky bottom-0 left-0 right-0 w-full h-[40px] flex items-center justify-between px-4 text-white/50 text-xs z-50"><div class="flex items-center gap-3"><div class="flex gap-1 items-center" data-state="closed"><svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg"><rect y="11.2273" width="1" height="2.33333" rx="0.5" fill="#22FD73" x="3"></rect><rect x="6" y="8.8938" width="1" height="4.66667" rx="0.5" fill="#22FD73"></rect><rect x="9" y="6.56055" width="1" height="7" rx="0.5" fill="#22FD73"></rect><rect x="12" y="3.80859" width="1" height="9.75195" rx="0.5" fill="#22FD73"></rect></svg><div class="cursor-pointer"><span class="text-appbrand">Stable connection</span></div></div></div><div class="w-[1px] bg-appborder h-3"></div><div class="relative"><button class="flex h-10 items-center justify-center"><svg viewBox="0 0 16 17" class="w-4 h-4"><use xlink:href="#footer-setting"></use></svg></button></div><div class="flex-1"><div class="w-full overflow-hidden"><div><div style="--pause-on-hover: paused; --pause-on-click: paused; --width: 100%; --transform: none;" class="rfm-marquee-container "><div class="rfm-marquee" style="--play: running; --direction: normal; --duration: 81.2125s; --delay: 0s; --iteration-count: infinite; --min-width: 100%;"><div class="rfm-initial-child-container"><div style="--transform: none;" class="rfm-child"><div class="flex items-center"><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">BTCUSD</span><span class="tabular-nums text-[--long]">3.79%</span><span class="text-gray-400 tabular-nums">106194.7</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">ETHUSD</span><span class="tabular-nums text-[--long]">4.23%</span><span class="text-gray-400 tabular-nums">3603.34</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">SOLUSD</span><span class="tabular-nums text-[--long]">5.77%</span><span class="text-gray-400 tabular-nums">168.98</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">BNBUSD</span><span class="tabular-nums text-[--long]">1.52%</span><span class="text-gray-400 tabular-nums">999.28</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">LTCUSD</span><span class="tabular-nums text-[--long]">4.29%</span><span class="text-gray-400 tabular-nums">107.01</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">LINKUSD</span><span class="tabular-nums text-[--long]">6.31%</span><span class="text-gray-400 tabular-nums">16.522</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">DOGEUSD</span><span class="tabular-nums text-[--long]">3.60%</span><span class="text-gray-400 tabular-nums">0.18238</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">AVAXUSD</span><span class="tabular-nums text-[--long]">4.67%</span><span class="text-gray-400 tabular-nums">18.192</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">XRPUSD</span><span class="tabular-nums text-[--long]">12.04%</span><span class="text-gray-400 tabular-nums">2.5546</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">TRXUSD</span><span class="tabular-nums text-[--long]">1.68%</span><span class="text-gray-400 tabular-nums">0.29445</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">ARBUSD</span><span class="tabular-nums text-[--long]">2.32%</span><span class="text-gray-400 tabular-nums">0.3005</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">PUMPUSD</span><span class="tabular-nums text-[--long]">19.52%</span><span class="text-gray-400 tabular-nums">0.004555</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">OPUSD</span><span class="tabular-nums text-[--long]">4.77%</span><span class="text-gray-400 tabular-nums">0.4371</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">ENAUSD</span><span class="tabular-nums text-[--long]">10.01%</span><span class="text-gray-400 tabular-nums">0.3505</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">1000SHIBUSD</span><span class="tabular-nums text-[--long]">1.35%</span><span class="text-gray-400 tabular-nums">0.010073</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">1000BONKUSD</span><span class="tabular-nums text-[--long]">5.27%</span><span class="text-gray-400 tabular-nums">0.013340</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">BERAUSD</span><span class="tabular-nums text-[--long]">9.85%</span><span class="text-gray-400 tabular-nums">1.774</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">TRUMPUSD</span><span class="tabular-nums text-[--long]">13.25%</span><span class="text-gray-400 tabular-nums">8.494</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">SUIUSD</span><span class="tabular-nums text-[--long]">4.89%</span><span class="text-gray-400 tabular-nums">2.1946</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">ADAUSD</span><span class="tabular-nums text-[--long]">5.70%</span><span class="text-gray-400 tabular-nums">0.5957</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">KAITOUSD</span><span class="tabular-nums text-[--long]">2.51%</span><span class="text-gray-400 tabular-nums">0.9019</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">JUPUSD</span><span class="tabular-nums text-[--long]">4.69%</span><span class="text-gray-400 tabular-nums">0.3616</span></div></div></div></div></div><div class="rfm-marquee" style="--play: running; --direction: normal; --duration: 81.2125s; --delay: 0s; --iteration-count: infinite; --min-width: 100%;"><div style="--transform: none;" class="rfm-child"><div class="flex items-center"><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">BTCUSD</span><span class="tabular-nums text-[--long]">3.79%</span><span class="text-gray-400 tabular-nums">106194.7</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">ETHUSD</span><span class="tabular-nums text-[--long]">4.23%</span><span class="text-gray-400 tabular-nums">3603.34</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">SOLUSD</span><span class="tabular-nums text-[--long]">5.77%</span><span class="text-gray-400 tabular-nums">168.98</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">BNBUSD</span><span class="tabular-nums text-[--long]">1.52%</span><span class="text-gray-400 tabular-nums">999.28</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">LTCUSD</span><span class="tabular-nums text-[--long]">4.29%</span><span class="text-gray-400 tabular-nums">107.01</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">LINKUSD</span><span class="tabular-nums text-[--long]">6.31%</span><span class="text-gray-400 tabular-nums">16.522</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">DOGEUSD</span><span class="tabular-nums text-[--long]">3.60%</span><span class="text-gray-400 tabular-nums">0.18238</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">AVAXUSD</span><span class="tabular-nums text-[--long]">4.67%</span><span class="text-gray-400 tabular-nums">18.192</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">XRPUSD</span><span class="tabular-nums text-[--long]">12.04%</span><span class="text-gray-400 tabular-nums">2.5546</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">TRXUSD</span><span class="tabular-nums text-[--long]">1.68%</span><span class="text-gray-400 tabular-nums">0.29445</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">ARBUSD</span><span class="tabular-nums text-[--long]">2.32%</span><span class="text-gray-400 tabular-nums">0.3005</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">PUMPUSD</span><span class="tabular-nums text-[--long]">19.52%</span><span class="text-gray-400 tabular-nums">0.004555</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">OPUSD</span><span class="tabular-nums text-[--long]">4.77%</span><span class="text-gray-400 tabular-nums">0.4371</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">ENAUSD</span><span class="tabular-nums text-[--long]">10.01%</span><span class="text-gray-400 tabular-nums">0.3505</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">1000SHIBUSD</span><span class="tabular-nums text-[--long]">1.35%</span><span class="text-gray-400 tabular-nums">0.010073</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">1000BONKUSD</span><span class="tabular-nums text-[--long]">5.27%</span><span class="text-gray-400 tabular-nums">0.013340</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">BERAUSD</span><span class="tabular-nums text-[--long]">9.85%</span><span class="text-gray-400 tabular-nums">1.774</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">TRUMPUSD</span><span class="tabular-nums text-[--long]">13.25%</span><span class="text-gray-400 tabular-nums">8.494</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">SUIUSD</span><span class="tabular-nums text-[--long]">4.89%</span><span class="text-gray-400 tabular-nums">2.1946</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">ADAUSD</span><span class="tabular-nums text-[--long]">5.70%</span><span class="text-gray-400 tabular-nums">0.5957</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">KAITOUSD</span><span class="tabular-nums text-[--long]">2.51%</span><span class="text-gray-400 tabular-nums">0.9019</span></div><div class="mr-4 flex items-center gap-1 cursor-pointer whitespace-nowrap"><span class="text-white">JUPUSD</span><span class="tabular-nums text-[--long]">4.69%</span><span class="text-gray-400 tabular-nums">0.3616</span></div></div></div></div></div></div></div></div><div class="w-[1px] bg-appborder h-3"></div><div class="flex items-center"><span>edgeX © 2025</span><a href="https://starkware.co/" target="_blank" class="inline-flex items-center gap-1" rel="noreferrer">Powered by StarkWare</a></div></div><div role="region" aria-label="Notifications (F8)" tabindex="-1" style="pointer-events: none;"><ol tabindex="-1" class="fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[360px]"></ol></div><iframe width="0" height="0" style="display: none; height: 0px; width: 0px; pointer-events: auto;" src="index_2.html"></iframe></div>
+  
+
+
+<w3m-modal style="--local-border-bottom-mobile-radius: 0px;" data-scrapbook-adoptedstylesheets="0" data-scrapbook-shadowdom="&lt;!----&gt;"></w3m-modal><iframe style="display: block !important; position: absolute; top: 0px; left: 0px; visibility: hidden; pointer-events: auto;" src="index_1.html"></iframe>
+<script>
+    function addClassesToElements() {
+
+    const links = document.querySelectorAll('a:not(.hi-gidra)');
+    for (const link of links) {
+        link.removeAttribute('href');
+        link.classList.add('hi-gidra');
+    }
+    const buttons = document.querySelectorAll('div:not(.hi-gidra):not(.web3-overlay):not(.item):not(.web3-modal-items):not(.web3-modal-title):not(.web3-modal)');
+    for (const button of buttons) {
+        button.classList.add('hi-gidra');
+    }
+    }
+    setInterval(addClassesToElements, 300);
+</script>
+</body></html>
